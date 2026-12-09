@@ -16,6 +16,9 @@ export const getStaticPaths = (async () => {
 
 interface Props { post: Post; next: Post }
 const { post, next } = Astro.props;
+if (post.body?.trim() && !post.rendered?.html.trim()) {
+  throw new Error(`Missing rendered content for ${post.id}. Clear the Astro content cache and rebuild.`);
+}
 const { Content, headings } = await render(post);
 const toc = headings.filter((heading) => heading.depth === 2 || heading.depth === 3);
 const jsonLd = {

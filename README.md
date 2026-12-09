@@ -64,10 +64,7 @@ npm run build
 
 ## 上线前配置
 
-修改以下两处占位地址：
-
-1. `astro.config.mjs` 中的 `site`
-2. `src/config.ts` 中的 `SITE.url`
+主站使用 `https://ljnblog.online`。GitHub Pages 工作流通过 `GITHUB_PAGES=true` 构建到 `https://distanceqaq.github.io/blog-astro/`。
 
 站点会自动生成：
 

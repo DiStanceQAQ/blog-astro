@@ -142,7 +142,9 @@ const featuredPosts = [
     const stop = () => window.clearInterval(timer);
     const play = () => {
       stop();
-      if (!reduceMotion.matches && slides.length > 1) timer = window.setInterval(() => show(active + 1), 7000);
+      if (document.hidden || reduceMotion.matches || slides.length < 2
+        || carousel.matches(':hover, :focus-within')) return;
+      timer = window.setInterval(() => show(active + 1), 7000);
     };
     const select = (index: number) => { show(index); play(); };
 
@@ -153,9 +155,10 @@ const featuredPosts = [
     carousel.addEventListener('mouseleave', play);
     carousel.addEventListener('focusin', stop);
     carousel.addEventListener('focusout', (event) => {
-      if (!carousel.contains(event.relatedTarget as Node | null)) play();
+      if (!carousel.contains(event.relatedTarget as Node | null)) queueMicrotask(play);
     });
-    document.addEventListener('visibilitychange', () => document.hidden ? stop() : play());
+    document.addEventListener('visibilitychange', play);
+    reduceMotion.addEventListener('change', play);
     play();
   });
 </script>

@@ -35,7 +35,7 @@ const active = (href: string) => {
     <ThemeToggle />
     <button class="menu-button" type="button" aria-expanded="false" aria-controls="mobile-nav">
       <span></span><span></span>
-      <span class="sr-only">打开导航</span>
+      <span class="sr-only" data-menu-label>打开导航</span>
     </button>
   </div>
   <nav id="mobile-nav" class="mobile-nav" aria-label="移动导航" hidden>
@@ -47,11 +47,23 @@ const active = (href: string) => {
 <script>
   const button = document.querySelector<HTMLButtonElement>('.menu-button');
   const menu = document.querySelector<HTMLElement>('#mobile-nav');
-  button?.addEventListener('click', () => {
-    if (!menu) return;
-    const isOpen = button.getAttribute('aria-expanded') === 'true';
-    button.setAttribute('aria-expanded', String(!isOpen));
-    menu.hidden = isOpen;
-    document.documentElement.classList.toggle('menu-open', !isOpen);
+  const label = button?.querySelector('[data-menu-label]');
+  function setOpen(open: boolean) {
+    if (!button || !menu || !label) return;
+    button.setAttribute('aria-expanded', String(open));
+    label.textContent = open ? '关闭导航' : '打开导航';
+    menu.hidden = !open;
+    document.documentElement.classList.toggle('menu-open', open);
+  }
+  button?.addEventListener('click', () => setOpen(menu?.hidden === true));
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && menu && !menu.hidden) {
+      setOpen(false);
+      button?.focus();
+    }
   });
+  window.matchMedia('(max-width: 900px)').addEventListener('change', (event) => {
+    if (!event.matches) setOpen(false);
+  });
+  window.addEventListener('pageshow', () => setOpen(false));
 </script>

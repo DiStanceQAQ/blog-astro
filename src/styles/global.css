@@ -141,7 +141,7 @@ html[data-theme="dark"] .theme-icon--moon { display: block; }
 .menu-button[aria-expanded="true"] span:first-child { transform: translateY(3.5px) rotate(45deg); }
 .menu-button[aria-expanded="true"] span:nth-child(2) { transform: translateY(-3.5px) rotate(-45deg); }
 .mobile-nav {
-  position: fixed; inset: 72px 0 0; padding: 38px var(--page-gutter); background: var(--black);
+  position: fixed; inset: 72px 0 0; overflow-y: auto; padding: 38px var(--page-gutter); background: var(--black);
 }
 .mobile-nav a { display: block; padding: 16px 0; font-size: 30px; border-bottom: 1px solid var(--border-dark); }
 .mobile-nav[hidden] { display: none; }
@@ -348,7 +348,7 @@ html[data-theme="dark"] .theme-icon--moon { display: block; }
 .article-toc li + li { margin-top: 13px; }
 .article-toc a { color: var(--article-muted); font-size: 12px; line-height: 1.45; }
 .article-toc a:hover { color: var(--article-text); }
-.article-content { min-width: 0; font-size: 18px; line-height: 1.8; letter-spacing: .01em; }
+.article-content { min-width: 0; overflow-wrap: anywhere; font-size: 18px; line-height: 1.8; letter-spacing: .01em; }
 .article-content p { margin: 0 0 1.45em; }
 .article-content h1 { margin: 2.2em 0 .8em; color: var(--article-heading); font-size: clamp(30px, 3vw, 36px); font-weight: 500; line-height: 1.28; letter-spacing: -.035em; }
 .article-content h2 { margin: 2.1em 0 .8em; color: var(--article-heading); font-size: clamp(26px, 2.6vw, 32px); font-weight: 500; line-height: 1.32; letter-spacing: -.03em; }
@@ -376,7 +376,7 @@ html[data-theme="dark"] .article-content svg[id^="mermaid-"] { filter: invert(.9
 .article-content hr { margin: 3em 0; border: 0; border-top: 1px solid var(--article-border); }
 .article-content pre { margin: 2.3em 0; padding: 22px; overflow: auto; border-radius: 4px; background: #171717 !important; color: #e7e7e7; font-size: 13px; line-height: 1.65; }
 .article-content :not(pre) > code { padding: .12em .36em; background: var(--article-inline-bg); color: var(--article-inline-text); border-radius: 3px; font-size: .9em; }
-.article-content table { width: 100%; margin: 2em 0; border-collapse: collapse; font-size: 14px; }
+.article-content table { overflow-wrap: anywhere; width: 100%; margin: 2em 0; border-collapse: collapse; font-size: 14px; }
 .article-content th, .article-content td { padding: 12px 10px; border-bottom: 1px solid var(--article-border); text-align: left; }
 .article-end { display: grid; grid-template-columns: 1fr 1.4fr; gap: 36px; margin-top: 72px; padding-top: 24px; border-top: 1px solid var(--article-border); }
 .article-end small { display: block; margin-bottom: 12px; color: #888; font-size: 11px; }

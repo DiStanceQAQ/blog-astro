@@ -14,9 +14,22 @@ const mermaidErrorFallback = (element, _diagram, error, file) => {
 	return element;
 };
 
+/** @type {typeof rehypeMermaid} */
+const renderMermaid = function (options) {
+    const transform = rehypeMermaid.call(this, options);
+    return async (tree, file) => {
+        try {
+            if (transform) await transform(tree, file, () => {});
+        } catch (error) {
+            // Browser startup errors occur before the per-diagram fallback runs.
+            console.warn(`Mermaid renderer unavailable for ${file.path}; keeping diagram source.`, String(error).split('\n')[0]);
+        }
+    };
+};
+
 // https://astro.build/config
 const isGitHubPages = process.env.GITHUB_PAGES === 'true';
-const site = isGitHubPages ? 'https://distanceqaq.github.io' : 'https://example.com';
+const site = isGitHubPages ? 'https://distanceqaq.github.io' : 'https://ljnblog.online';
 const base = isGitHubPages ? '/blog-astro' : '/';
 
 export default defineConfig({
@@ -30,7 +43,7 @@ export default defineConfig({
 			excludeLangs: ['mermaid'],
 		},
 		processor: unified({
-			rehypePlugins: [[rehypeMermaid, {
+			rehypePlugins: [[renderMermaid, {
 				strategy: 'inline-svg',
 				mermaidConfig: {
 					fontFamily: 'ui-sans-serif, system-ui, sans-serif',
