@@ -57,3 +57,27 @@ const jsonLd = {
   </article>
   <ImageLightbox />
 </BaseLayout>
+
+<script>
+  const diagrams = document.querySelectorAll<HTMLElement>('.article-content pre > code.language-mermaid');
+  if (diagrams.length) {
+    const { default: mermaid } = await import('mermaid');
+    mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: 'strict',
+      theme: 'neutral',
+      fontFamily: 'ui-sans-serif, system-ui, sans-serif',
+    });
+    for (const [index, code] of diagrams.entries()) {
+      try {
+        const { svg } = await mermaid.render(`mermaid-preview-${index}`, code.textContent ?? '');
+        const container = document.createElement('div');
+        container.innerHTML = svg;
+        code.parentElement?.replaceWith(container);
+      } catch {
+        // Keep the readable source when an individual diagram is invalid.
+        document.getElementById(`dmermaid-preview-${index}`)?.remove();
+      }
+    }
+  }
+</script>
