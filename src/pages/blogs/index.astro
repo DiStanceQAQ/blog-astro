@@ -1,161 +1,89 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import ArrowIcon from '../../components/ArrowIcon.astro';
-import { getPublishedPosts, postHref, splitDate } from '../../lib/posts';
+import { formatDate, getPublishedPosts, postHref } from '../../lib/posts';
 import { withBase } from '../../lib/paths';
 
 const posts = await getPublishedPosts();
-const featuredPosts = [
-  ...posts.filter((post) => post.data.featured),
-  ...posts.filter((post) => !post.data.featured),
-].slice(0, 3);
 ---
 <BaseLayout title="博客" description="记录关于前端、可视化与创造力的长期思考。">
-  <div class="page-shell blog-index-page">
-    <header class="index-intro">
-      <div class="index-intro-kicker"><span>共 {posts.length} 篇文章</span></div>
-      <h1>博客</h1>
-    </header>
-    {featuredPosts.length > 0 && (
-      <section class="featured-carousel" aria-label="精选文章" data-carousel>
-        <div class="featured-carousel-window">
-          <div class="featured-carousel-track" data-carousel-track>
-            {featuredPosts.map((post, index) => {
-              const date = splitDate(post.data.date);
-              return (
-                <article class="featured-slide" data-carousel-slide aria-hidden={index === 0 ? 'false' : 'true'}>
-                  <a class="featured-slide-image" href={postHref(post)} tabindex={index === 0 ? 0 : -1}>
-                    {post.data.cover
-                      ? <img src={withBase(post.data.cover)} alt={post.data.coverAlt ?? ''} loading={index === 0 ? 'eager' : 'lazy'} />
-                      : <span class="image-placeholder"></span>}
-                  </a>
-                  <div class="featured-slide-copy">
-                    <p class="featured-slide-meta"><span>{post.data.category}</span><time datetime={post.data.date.toISOString()}>{date.year}.{date.short.replace('/', '.')}</time></p>
-                    <h3><a href={postHref(post)} tabindex={index === 0 ? 0 : -1}>{post.data.title}</a></h3>
-                    {post.data.description !== post.data.title && <p>{post.data.description}</p>}
-                    <a class="featured-slide-link" href={postHref(post)} tabindex={index === 0 ? 0 : -1}>阅读全文 <ArrowIcon /></a>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-          <div class="featured-carousel-controls">
-            <button type="button" data-carousel-prev aria-label="上一篇精选文章"><ArrowIcon direction="left" /></button>
-            <button type="button" data-carousel-next aria-label="下一篇精选文章"><ArrowIcon /></button>
-          </div>
-        </div>
-        <div class="featured-carousel-dots" aria-label="选择精选文章">
-          {featuredPosts.map((post, index) => (
-            <button type="button" data-carousel-dot aria-label={`查看精选文章 ${index + 1}：${post.data.title}`} aria-current={index === 0 ? 'true' : 'false'}></button>
-          ))}
-        </div>
-      </section>
-    )}
-    <section class="post-index" aria-labelledby="archive-title">
-      <div class="index-section-head">
-        <h2 id="archive-title">全部文章</h2>
-        <div class="index-sort" role="group" aria-label="按发布时间排序">
-          <span class="index-sort-label">发布时间</span>
-          <button type="button" data-sort-order="desc" aria-pressed="true">最新优先</button>
-          <button type="button" data-sort-order="asc" aria-pressed="false">最早优先</button>
-        </div>
-      </div>
-      <div class="post-index-list" data-post-list>
-      {posts.map((post, index) => {
-        const date = splitDate(post.data.date);
+  <div class="page-shell post-archive">
+    <header class="index-intro"><h1>博客</h1></header>
+    <label class="sr-only" for="archive-search">搜索文章</label>
+    <input class="archive-search" type="search" id="archive-search" placeholder="搜索文章" />
+    <p class="archive-total" aria-live="polite" data-archive-total>共 {posts.length} 篇文章</p>
+    <div class="post-list" data-post-list>
+      {posts.map((post) => {
+        const { title, description, date, category, tags } = post.data;
+        // Use the rendered body so Markdown examples and generated covers do not become thumbnails.
+        const body = post.rendered?.html.replace(/<!--[\s\S]*?-->/g, '') ?? '';
+        const source = body.match(/<img\b[^>]*?\ssrc\s*=\s*(?:"([^"]+)"|'([^']+)')/i);
+        const thumbnail = (source?.[1] ?? source?.[2])?.replaceAll('&amp;', '&');
         return (
-          <article class="post-index-row" data-post-row data-published={post.data.date.valueOf()}>
-            <span class="post-index-number" data-post-number>{String(index + 1).padStart(2, '0')}</span>
-            <div class="post-index-meta">
-              <span>{post.data.category}</span>
-              <time datetime={post.data.date.toISOString()}>{date.year}.{date.short.replace('/', '.')}</time>
+          <article class="post-card" data-post-row
+            data-search={`${title} ${description} ${category} ${tags.join(' ')}`.toLowerCase()}>
+            <div class="post-copy">
+              <h2><a class="post-title" href={postHref(post)}>{title}</a></h2>
+              {description !== title && <p class="post-summary">{description}</p>}
+              <div class="post-details">
+                <time datetime={date.toISOString()}>{formatDate(date)}</time>
+                <span aria-hidden="true">·</span>
+                <a href={withBase(`/category/${encodeURIComponent(category)}`)}>{category}</a>
+              </div>
             </div>
-            <div class="post-index-copy">
-              <h2><a href={postHref(post)}>{post.data.title}</a></h2>
-              {post.data.description !== post.data.title && <p>{post.data.description}</p>}
-            </div>
-            <a class="post-index-arrow" href={postHref(post)} aria-label={`阅读${post.data.title}`}><ArrowIcon /></a>
+            {thumbnail && (
+              <img class="post-cover" src={withBase(thumbnail)} alt="" loading="lazy" decoding="async" width="144" height="144" />
+            )}
           </article>
         );
       })}
-      </div>
-    </section>
+    </div>
   </div>
 </BaseLayout>
 
 <script>
-  const postList = document.querySelector<HTMLElement>('[data-post-list]');
-  const sortButtons = [...document.querySelectorAll<HTMLButtonElement>('[data-sort-order]')];
+  const list = document.querySelector<HTMLElement>('[data-post-list]');
+  const search = document.querySelector<HTMLInputElement>('#archive-search');
+  const total = document.querySelector<HTMLElement>('[data-archive-total]');
+  const rows = [...(list?.querySelectorAll<HTMLElement>('[data-post-row]') ?? [])];
 
-  const sortPosts = (order: 'asc' | 'desc') => {
-    if (!postList) return;
-    const rows = [...postList.querySelectorAll<HTMLElement>('[data-post-row]')];
-    const direction = order === 'asc' ? 1 : -1;
+  function filterPosts() {
+    const query = search?.value.trim().toLowerCase() ?? '';
+    let count = 0;
+    for (const row of rows) {
+      row.hidden = !(row.dataset.search ?? '').includes(query);
+      if (!row.hidden) count++;
+    }
+    if (total) total.textContent = query ? `找到 ${count} 篇文章` : `共 ${count} 篇文章`;
+  }
 
-    rows
-      .sort((first, second) => {
-        const firstDate = Number(first.dataset.published ?? 0);
-        const secondDate = Number(second.dataset.published ?? 0);
-        return (firstDate - secondDate) * direction;
-      })
-      .forEach((row, index) => {
-        row.querySelector<HTMLElement>('[data-post-number]')!.textContent = String(index + 1).padStart(2, '0');
-        postList.append(row);
-      });
-
-    sortButtons.forEach((button) => {
-      button.setAttribute('aria-pressed', String(button.dataset.sortOrder === order));
-    });
-  };
-
-  sortButtons.forEach((button) => {
-    button.addEventListener('click', () => sortPosts(button.dataset.sortOrder as 'asc' | 'desc'));
-  });
-
-  const carousels = document.querySelectorAll<HTMLElement>('[data-carousel]');
-
-  carousels.forEach((carousel) => {
-    const track = carousel.querySelector<HTMLElement>('[data-carousel-track]');
-    const slides = [...carousel.querySelectorAll<HTMLElement>('[data-carousel-slide]')];
-    const dots = [...carousel.querySelectorAll<HTMLButtonElement>('[data-carousel-dot]')];
-    const previous = carousel.querySelector<HTMLButtonElement>('[data-carousel-prev]');
-    const next = carousel.querySelector<HTMLButtonElement>('[data-carousel-next]');
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    let active = 0;
-    let timer = 0;
-
-    const show = (nextIndex: number) => {
-      if (!track || slides.length === 0) return;
-      active = (nextIndex + slides.length) % slides.length;
-      track.style.transform = `translateX(-${active * 100}%)`;
-      slides.forEach((slide, index) => {
-        const selected = index === active;
-        slide.setAttribute('aria-hidden', String(!selected));
-        slide.querySelectorAll<HTMLAnchorElement>('a').forEach((link) => link.tabIndex = selected ? 0 : -1);
-      });
-      dots.forEach((dot, index) => dot.setAttribute('aria-current', String(index === active)));
-    };
-
-    const stop = () => window.clearInterval(timer);
-    const play = () => {
-      stop();
-      if (document.hidden || reduceMotion.matches || slides.length < 2
-        || carousel.matches(':hover, :focus-within')) return;
-      timer = window.setInterval(() => show(active + 1), 7000);
-    };
-    const select = (index: number) => { show(index); play(); };
-
-    previous?.addEventListener('click', () => select(active - 1));
-    next?.addEventListener('click', () => select(active + 1));
-    dots.forEach((dot, index) => dot.addEventListener('click', () => select(index)));
-    carousel.addEventListener('mouseenter', stop);
-    carousel.addEventListener('mouseleave', play);
-    carousel.addEventListener('focusin', stop);
-    carousel.addEventListener('focusout', (event) => {
-      if (!carousel.contains(event.relatedTarget as Node | null)) queueMicrotask(play);
-    });
-    document.addEventListener('visibilitychange', play);
-    reduceMotion.addEventListener('change', play);
-    play();
-  });
+  search?.addEventListener('input', filterPosts);
+  for (const cover of list?.querySelectorAll<HTMLImageElement>('.post-cover') ?? []) {
+    cover.addEventListener('error', () => cover.remove(), { once: true });
+    if (cover.complete && !cover.naturalWidth) cover.remove();
+  }
 </script>
+
+<style>
+  .post-archive { max-width: 920px; padding-bottom: 80px; }
+  .archive-search {
+    width: 100%;
+    min-height: 44px; border: 1px solid var(--border-dark); border-radius: 8px;
+    background: var(--surface); color: var(--white); padding: 8px 12px; font-size: .9rem;
+  }
+  .archive-total { margin: 15px 0; color: var(--slate); font-size: .875rem; }
+  .post-list { display: grid; gap: 14px; }
+  .post-card {
+    position: relative; display: flex; align-items: center; justify-content: space-between; gap: 20px;
+    padding: clamp(14px, 3vw, 24px); border: 1px solid var(--border-dark); border-radius: 12px;
+  }
+  .post-card[hidden] { display: none; }
+  .post-card:hover, .post-card:focus-within { border-color: var(--muted); }
+  .post-copy { min-width: 0; overflow-wrap: anywhere; }
+  h2 { font-size: var(--entry-title); font-weight: 600; line-height: 1.4; }
+  .post-title::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+  .post-summary { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; color: var(--slate); margin-top: 6px; font-size: .9375rem; line-height: 1.6; }
+  .post-details { display: flex; gap: 4px 8px; flex-wrap: wrap; align-items: baseline; margin-top: 12px; color: var(--slate); font-size: .8125rem; }
+  .post-details a { position: relative; text-decoration: underline; text-underline-offset: 3px; }
+  .post-cover { flex: none; width: clamp(68px, 13vw, 144px); height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 8px; background: var(--surface); }
+  @media (max-width: 640px) { .post-card { gap: 12px; } }
+</style>

@@ -1,51 +1,60 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE } from '../config';
+import { getPublishedPosts, listedCategories } from '../lib/posts';
 import { withBase } from '../lib/paths';
+
+const categories = listedCategories(await getPublishedPosts());
 ---
-<BaseLayout title="关于" description="关于刘家宁：前端开发、可视化、三维图形与数字体验。">
-  <section class="about-hero">
-    <div class="about-hero-copy">
-      <h1><span>让技术被看见、</span><span>被理解，</span><span>也让体验被感受到。</span></h1>
-      <p>前端开发工程师，长期关注可视化、三维图形与数字体验。</p>
-    </div>
-    <img src={withBase('/images/about-studio.webp')} alt="投影工作室中的创作者" />
-  </section>
-  <div class="about-sections">
-    <section class="about-section">
-      <h2>现在</h2>
-      <div class="about-copy">
-        <p>我目前专注于前端方向的开发与探索，尤其在可视化、三维图形与交互体验领域持续投入时间与热情。</p>
-        <p>喜欢把复杂的技术问题拆解成清晰的结构，再用代码与设计让它们变得可感知、可交互、可被理解。</p>
-      </div>
+<BaseLayout title="关于" description="刘家宁的个人博客，记录前端、地图可视化与 Agent 开发。">
+  <article class="about page-shell">
+    <header class="intro">
+      <h1>你好，我是{SITE.author}。</h1>
+      <p>测绘出身，做过前端，现在是产品经理</p>
+    </header>
+
+    <section aria-labelledby="blog">
+      <h2 id="blog">这个博客</h2>
+      <p>这里是我的技术笔记。我会记录我遇到的问题和思考</p>
+      <ul class="reading">
+        {categories.map((category) => (
+          <li><a href={withBase(`/category/${encodeURIComponent(category)}`)}>{category}</a></li>
+        ))}
+      </ul>
+      <a class="more" href={withBase('/blogs')}>全部文章 <span aria-hidden="true">→</span></a>
     </section>
-    <section class="about-section">
-      <h2>关注的方向</h2>
-      <div class="about-copy focus-list">
-        <div class="focus-item"><div><h3>Web 可视化</h3><p>用数据、图形与动画讲述真实世界的结构与变化。</p></div></div>
-        <div class="focus-item"><div><h3>三维图形</h3><p>探索 WebGL、Cesium 与三维渲染在浏览器中的更多可能性。</p></div></div>
-        <div class="focus-item"><div><h3>交互设计</h3><p>关注人与信息的关系，追求自然、清晰、有反馈的交互。</p></div></div>
-        <div class="focus-item"><div><h3>工程实践</h3><p>在项目中打磨工程能力，让代码可维护、可迭代、可扩展。</p></div></div>
-      </div>
+
+    <section aria-labelledby="contact">
+      <h2 id="contact">找到我</h2>
+      <ul class="links">
+        <li><a href={SITE.github}>GitHub</a></li>
+        <li><a href={SITE.bilibili}>Bilibili</a></li>
+        <li><a href={`mailto:${SITE.email}`}>邮件</a></li>
+      </ul>
     </section>
-    <section class="about-section">
-      <h2>经历</h2>
-      <div class="about-copy">
-        <div class="timeline-row"><span>2024 — 2027</span><span class="timeline-dot"></span><span>中国地质大学（武汉），测绘工程硕士。</span></div>
-        <div class="timeline-row"><span>2020 — 2024</span><span class="timeline-dot"></span><span>南京信息工程大学，地理空间信息工程本科。</span></div>
-        <div class="timeline-row"><span>现在</span><span class="timeline-dot"></span><span>持续构建个人项目与内容，分享思考与实践，保持长期主义。</span></div>
-      </div>
-    </section>
-    <section class="about-section">
-      <h2>找到我</h2>
-      <div>
-        <div class="contact-statement">持续构建，保持好奇。</div>
-        <div class="contact-links">
-          <a href={SITE.github} target="_blank" rel="noreferrer">GitHub</a>
-          <a href={SITE.bilibili} target="_blank" rel="noreferrer">Bilibili</a>
-          <a href={`mailto:${SITE.email}`}>Email</a>
-        </div>
-      </div>
-    </section>
-  </div>
+  </article>
 </BaseLayout>
+
+<style>
+  .about {
+    max-width: 760px;
+    padding-block: clamp(36px, 7vw, 94px) 88px;
+    overflow-wrap: anywhere;
+  }
+  h1, h2 { font-family: var(--display-font); color: var(--white); }
+  h1 { font-size: clamp(2rem, 4.6vw, 3.65rem); line-height: 1.2; letter-spacing: -.045em; text-wrap: balance; }
+  h2 { font-size: 1.5rem; }
+  p { margin-top: 12px; font-size: 1rem; line-height: 1.85; color: var(--slate); }
+  .intro p { margin-top: 19px; max-width: 38rem; font-size: 1.125rem; }
+  section { margin-top: 34px; padding-top: 24px; border-top: 1px solid var(--border-dark); }
+  .reading { display: flex; flex-wrap: wrap; gap: 0 18px; margin-top: 14px; }
+  .links { display: flex; flex-wrap: wrap; gap: 0 22px; margin-top: 8px; }
+  a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; text-underline-offset: .26em; }
+  a:hover, a:focus-visible { color: var(--accent); text-decoration: underline; }
+  .reading a { text-decoration: underline; text-decoration-color: var(--muted); }
+  .more { color: var(--slate); margin-top: 5px; }
+  @media (max-width: 600px) {
+    .intro p { font-size: 1rem; }
+    section { margin-top: 26px; padding-top: 18px; }
+  }
+</style>

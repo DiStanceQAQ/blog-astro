@@ -44,6 +44,10 @@ export function uniqueCategories(posts: Post[]) {
   return [...new Set(posts.map((post) => post.data.category))].sort();
 }
 
+export function listedCategories(posts: Post[]) {
+  return uniqueCategories(posts).filter((category) => category !== '毕业论文');
+}
+
 export function uniqueTags(posts: Post[]) {
   return [...new Set(posts.flatMap((post) => post.data.tags))].sort();
 }

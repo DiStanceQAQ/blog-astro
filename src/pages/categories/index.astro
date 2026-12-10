@@ -1,20 +1,18 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import HelpLink from '../../components/HelpLink.astro';
 import ArrowIcon from '../../components/ArrowIcon.astro';
-import { getPublishedPosts, uniqueCategories, uniqueTags } from '../../lib/posts';
+import { getPublishedPosts, listedCategories, uniqueTags } from '../../lib/posts';
 import { withBase } from '../../lib/paths';
 
 const posts = await getPublishedPosts();
-const categories = uniqueCategories(posts);
+const categories = listedCategories(posts);
 const tags = uniqueTags(posts);
 const countCategory = (name: string) => posts.filter((post) => post.data.category === name).length;
 ---
 <BaseLayout title="分类" description="从主题与技术方向浏览文章。">
   <div class="page-shell taxonomy-page">
-    <header class="index-intro heading-with-help">
+    <header class="index-intro">
       <h1>分类与标签</h1>
-      <HelpLink section="browse" label="查看分类与标签说明" />
     </header>
     <div class="taxonomy-overview">
     <section class="category-panel" aria-labelledby="categories-heading">
