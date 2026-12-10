@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import HelpLink from '../../components/HelpLink.astro';
 import ArrowIcon from '../../components/ArrowIcon.astro';
 import { getPublishedPosts, uniqueCategories, uniqueTags } from '../../lib/posts';
 import { withBase } from '../../lib/paths';
@@ -11,18 +12,15 @@ const countCategory = (name: string) => posts.filter((post) => post.data.categor
 ---
 <BaseLayout title="分类" description="从主题与技术方向浏览文章。">
   <div class="page-shell taxonomy-page">
-    <header class="index-intro taxonomy-intro">
-      <div class="index-intro-kicker"><span>INDEX</span><span>{categories.length} CATEGORIES · {tags.length} TAGS</span></div>
-      <div class="index-intro-copy">
-        <h1>分类与标签</h1>
-        <p>按主题浏览完整文章集合，或用标签快速定位具体技术。</p>
-      </div>
+    <header class="index-intro heading-with-help">
+      <h1>分类与标签</h1>
+      <HelpLink section="browse" label="查看分类与标签说明" />
     </header>
     <div class="taxonomy-overview">
     <section class="category-panel" aria-labelledby="categories-heading">
       <header class="taxonomy-section-head">
-        <div><span class="taxonomy-type">CATEGORIES</span><h2 id="categories-heading">分类</h2></div>
-        <p>完整主题集合</p>
+        <h2 id="categories-heading">分类</h2>
+        <span>{categories.length} 个分类</span>
       </header>
       <div class="category-list">
         {categories.map((category, index) => (
@@ -37,8 +35,8 @@ const countCategory = (name: string) => posts.filter((post) => post.data.categor
     </section>
     <section class="tag-panel" id="tags" aria-labelledby="tags-heading">
       <header class="taxonomy-section-head">
-        <div><span class="taxonomy-type">TAGS</span><h2 id="tags-heading">标签</h2></div>
-        <p>细粒度技术索引</p>
+        <h2 id="tags-heading">标签</h2>
+        <span>{tags.length} 个标签</span>
       </header>
       <div class="tag-cloud">
         {tags.map((tag) => (

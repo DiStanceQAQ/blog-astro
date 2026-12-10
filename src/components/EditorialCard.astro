@@ -13,7 +13,7 @@ const { post, size = 'small' } = Astro.props;
   </a>
   <div class="card-copy">
     <h2><a href={postHref(post)}>{post.data.title}</a></h2>
-    <p>{post.data.description}</p>
+    {post.data.description !== post.data.title && <p>{post.data.description}</p>}
     <PostMeta post={post} />
   </div>
 </article>

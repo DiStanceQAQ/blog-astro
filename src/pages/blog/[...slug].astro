@@ -34,7 +34,7 @@ const jsonLd = {
     <header class="article-hero">
       <div class="article-hero-inner">
         <h1>{post.data.title}</h1>
-        <p class="article-dek">{post.data.description}</p>
+        {post.data.description !== post.data.title && <p class="article-dek">{post.data.description}</p>}
         <PostMeta post={post} />
       </div>
       {post.data.cover && <img class="article-cover" src={withBase(post.data.cover)} alt={post.data.coverAlt ?? ''} />}
