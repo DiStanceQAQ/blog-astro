@@ -13,7 +13,7 @@ const featuredPosts = [
 <BaseLayout title="博客" description="记录关于前端、可视化与创造力的长期思考。">
   <div class="page-shell blog-index-page">
     <header class="index-intro">
-      <div class="index-intro-kicker"><span>WRITING</span><span>{String(posts.length).padStart(2, '0')} POSTS</span></div>
+      <div class="index-intro-kicker"><span>共 {posts.length} 篇文章</span></div>
       <div class="index-intro-copy">
         <h1>博客</h1>
         <p>记录关于前端、可视化与创造力的长期思考。</p>
@@ -35,7 +35,7 @@ const featuredPosts = [
                   <div class="featured-slide-copy">
                     <p class="featured-slide-meta"><span>{post.data.category}</span><time datetime={post.data.date.toISOString()}>{date.year}.{date.short.replace('/', '.')}</time></p>
                     <h3><a href={postHref(post)} tabindex={index === 0 ? 0 : -1}>{post.data.title}</a></h3>
-                    <p>{post.data.description}</p>
+                    {post.data.description !== post.data.title && <p>{post.data.description}</p>}
                     <a class="featured-slide-link" href={postHref(post)} tabindex={index === 0 ? 0 : -1}>阅读全文 <ArrowIcon /></a>
                   </div>
                 </article>
@@ -75,7 +75,7 @@ const featuredPosts = [
             </div>
             <div class="post-index-copy">
               <h2><a href={postHref(post)}>{post.data.title}</a></h2>
-              <p>{post.data.description}</p>
+              {post.data.description !== post.data.title && <p>{post.data.description}</p>}
             </div>
             <a class="post-index-arrow" href={postHref(post)} aria-label={`阅读${post.data.title}`}><ArrowIcon /></a>
           </article>

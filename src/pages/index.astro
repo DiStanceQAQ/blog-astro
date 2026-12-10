@@ -11,24 +11,24 @@ import { withBase } from '../lib/paths';
       <span class="home-orbit home-orbit--inner"></span>
       <span class="home-orbit-dot"></span>
     </div>
-    <div class="container mx-auto px-6 md:px-12 relative z-10">
-      <div class="flex flex-col justify-center min-h-[calc(100vh-10rem)] max-w-5xl mx-auto">
-        <div class="space-y-6 md:space-y-8">
-          <p class="home-greeting home-reveal home-reveal--1 text-3xl md:text-5xl font-bold tracking-wide mb-4">你好，我是</p>
-          <h1 class="home-name home-reveal home-reveal--2 text-6xl sm:text-7xl lg:text-9xl font-black tracking-tight leading-tight">
+    <div class="page-shell home-intro relative z-10">
+      <div class="home-intro-inner">
+        <div class="home-intro-copy">
+          <p class="home-greeting home-reveal home-reveal--1">你好，我是</p>
+          <h1 class="home-name home-reveal home-reveal--2">
             <span class="home-name-gradient bg-clip-text text-transparent pb-2 block w-fit">刘家宁</span>
           </h1>
-          <h2 class="home-role home-reveal home-reveal--3 text-2xl md:text-4xl font-bold">一名前端开发工程师。</h2>
-          <div class="home-copy home-reveal home-reveal--4 max-w-2xl space-y-4 text-lg md:text-xl leading-relaxed">
+          <h2 class="home-role home-reveal home-reveal--3">一名前端开发工程师。</h2>
+          <div class="home-copy home-reveal home-reveal--4">
             <p>喜欢 <span class="home-highlight font-bold underline underline-offset-2">可视化技术</span> 的一切。</p>
             <p>我在这个网站记录我的成长，努力 💪 成为一个更好的程序员。</p>
           </div>
-          <div class="home-actions home-reveal home-reveal--5 pt-4 flex flex-col sm:flex-row sm:items-center gap-5">
+          <div class="home-actions home-reveal home-reveal--5 flex flex-col sm:flex-row sm:items-center gap-5">
             <div class="flex gap-4">
-              <a href={withBase('/blogs')} class="home-primary-cta group relative px-8 py-3.5 rounded-full bg-gray-900 dark:bg-white text-white dark:text-gray-900 font-bold shadow-lg hover:-translate-y-1 transition-all duration-300">
+              <a href={withBase('/blogs')} class="home-primary-cta group relative px-5 py-3 rounded-full bg-gray-900 dark:bg-white text-white dark:text-gray-900 font-bold shadow-lg hover:-translate-y-1 transition-all duration-300">
                 我的博客 <ArrowIcon class="home-cta-arrow" />
               </a>
-              <a href={withBase('/about')} class="home-secondary-cta px-8 py-3.5 rounded-full bg-transparent border-2 font-semibold transition-all duration-300">我的简历</a>
+              <a href={withBase('/about')} class="home-secondary-cta px-5 py-3 rounded-full bg-transparent border-2 font-semibold transition-all duration-300">我的简历</a>
             </div>
             <div class="home-divider hidden sm:block w-px h-8 mx-2"></div>
             <div class="flex items-center gap-4">

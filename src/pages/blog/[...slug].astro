@@ -37,8 +37,8 @@ const jsonLd = {
         <p class="article-dek">{post.data.description}</p>
         <PostMeta post={post} />
       </div>
+      {post.data.cover && <img class="article-cover" src={withBase(post.data.cover)} alt={post.data.coverAlt ?? ''} />}
     </header>
-    {post.data.cover && <img class="article-cover" src={withBase(post.data.cover)} alt={post.data.coverAlt ?? ''} />}
     <div class="article-surface">
       <div class="article-grid">
         <aside class="article-toc" aria-label="文章目录">
