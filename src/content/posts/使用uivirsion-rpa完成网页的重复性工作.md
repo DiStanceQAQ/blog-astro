@@ -1,6 +1,6 @@
 ---
-title: "使用UI.Virsion RPA完成网页的重复性工作"
-description: "可能是爬虫的下位替代？"
+title: "用 UI.Vision RPA 自动化网页文件上传"
+description: "以重复上传文件为例，记录如何用浏览器插件把操作做成可重复执行的流程。"
 date: 2025-12-09
 updated: 2025-12-14
 category: "实用工具"

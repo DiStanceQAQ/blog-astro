@@ -1,11 +1,11 @@
 ---
-title: "3.1 HTTP"
-description: "HTTP（Hypertext Transfer Protocol）是 Web 的应用层协议。它规定客户端和服务器如何组织、发送和解释一条条消息。 客户端不一定是浏览器，也可以是手机应用、命令行工具或另一台服务器。服务器也不一定是一台物理"
+title: "拆开一条 HTTP 请求和响应看看"
+description: "从 URL、方法和请求头读到状态码，理解客户端与服务器如何交换信息。"
 date: 2026-09-07
 category: "全栈基础"
 tags: ["计算机基础","Web"]
 cover: "/images/covers/editorial-architecture.webp"
-coverAlt: "3.1 HTTP封面"
+coverAlt: "拆开一条 HTTP 请求和响应看看封面"
 featured: false
 draft: false
 ---
@@ -31,7 +31,7 @@ sequenceDiagram
 
 客户端不一定是浏览器，也可以是手机应用、命令行工具或另一台服务器。服务器也不一定是一台物理机器，可能是反向代理、函数或集群对外呈现的统一入口。
 
-HTTP 负责“消息是什么意思”，底层传输负责“字节怎样可靠而高效地到达”。网络分层见 [1.2 计算机之间的通信：网络](/blog/1-2-计算机之间的通信-网络)。
+HTTP 负责“消息是什么意思”，底层传输负责“字节怎样可靠而高效地到达”。网络分层见 [从输入网址到打开网页：一次请求如何穿过网络](/blog/1-2-计算机之间的通信-网络)。
 
 ---
 
@@ -327,7 +327,7 @@ curl https://api.example.com/tasks \
 | HTTPS 会隐藏访问的域名和所有流量特征 | 内容会加密，但网络元数据并非全部消失 |
 | HTTP 无状态，所以服务器不能保存 Session | 协议请求独立，应用仍可借助 Cookie/Token 关联会话 |
 | `fetch()` 只有 2xx 才算 Promise 成功 | HTTP 错误状态通常仍会得到 Response，需要检查 `ok` 或状态码 |
-| CORS 是 HTTP 自带的服务器防火墙 | CORS 主要是浏览器执行的跨源读取规则，详见 [3.3 前后端通信、跨域问题](/blog/3-3-前后端通信-跨域问题) |
+| CORS 是 HTTP 自带的服务器防火墙 | CORS 主要是浏览器执行的跨源读取规则，详见 [为什么浏览器会报跨域错误？](/blog/3-3-前后端通信-跨域问题) |
 
 ## 延伸阅读
 

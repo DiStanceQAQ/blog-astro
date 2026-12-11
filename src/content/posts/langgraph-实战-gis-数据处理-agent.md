@@ -1,12 +1,12 @@
 ---
-title: "LangGraph 实战：GIS 数据处理 Agent"
-description: "构建一个“GIS 数据质检与发布 Agent”。用户给出一个数据集 URI，系统需要： 这个案例的重点不是具体 GIS 库，而是如何划分确定性代码、模型判断、并行任务、人工决策与外部副作用。"
+title: "用 LangGraph 做一个 GIS 数据质检与发布 Agent"
+description: "串起数据校验、并行质检、人工审批和幂等发布，看看每一步适合交给谁处理。"
 date: 2026-09-08
 updated: 2026-09-08
 category: "LangGraph"
 tags: ["LangGraph","GIS","Agent","完整案例"]
 cover: "/images/covers/shader-light.webp"
-coverAlt: "LangGraph 实战：GIS 数据处理 Agent封面"
+coverAlt: "用 LangGraph 做一个 GIS 数据质检与发布 Agent封面"
 featured: false
 draft: false
 ---

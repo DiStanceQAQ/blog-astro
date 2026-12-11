@@ -1,6 +1,6 @@
 ---
-title: "【农田shp数据处理】使用QGIS去除图幅边界，去空洞，去斑块"
-description: "QGIS实操"
+title: "用 QGIS 清理农田矢量图层的接边、空洞和碎斑"
+description: "记录 Shapefile 农田图层的清理流程和处理前后的对比。"
 date: 2026-01-13
 updated: 2026-01-17
 category: "实用工具"

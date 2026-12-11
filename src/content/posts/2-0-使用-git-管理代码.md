@@ -1,11 +1,11 @@
 ---
-title: "2.0 使用 Git 管理代码"
-description: "没有版本控制时，项目目录很容易变成： 这种方式的问题不仅是文件名混乱，还包括："
+title: "从改文件到合并分支：理解 Git 的日常工作流"
+description: "通过一次提交和合并，理解 Git 的快照、暂存区、分支和 HEAD。"
 date: 2026-09-07
 category: "全栈基础"
 tags: ["计算机基础","前端"]
 cover: "/images/covers/editorial-architecture.webp"
-coverAlt: "2.0 使用 Git 管理代码封面"
+coverAlt: "从改文件到合并分支：理解 Git 的日常工作流封面"
 featured: false
 draft: false
 ---
@@ -311,9 +311,9 @@ dist/
 
 ## 与后续内容的关系
 
-- Shell 命令的运行方式见 [1.1 shell，终端（Terminal），CLI](/blog/1-1-shell-终端-terminal-cli)。
-- 构建产生的 `dist/` 与依赖目录见 [2.3 前端构建](/blog/2-3-前端构建)。
-- 把 Git 仓库交给托管平台自动发布，见 [2.5 把网页部署到公网上](/blog/2-5-把网页部署到公网上)。
+- Shell 命令的运行方式见 [在终端敲下一条命令后，Shell 做了什么？](/blog/1-1-shell-终端-terminal-cli)。
+- 构建产生的 `dist/` 与依赖目录见 [从入口文件到发布产物：前端构建做了什么？](/blog/2-3-前端构建)。
+- 把 Git 仓库交给托管平台自动发布，见 [网页怎样从本地走到公网？](/blog/2-5-把网页部署到公网上)。
 
 ## 延伸阅读
 

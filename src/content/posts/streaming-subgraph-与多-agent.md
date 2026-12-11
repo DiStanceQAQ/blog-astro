@@ -1,12 +1,12 @@
 ---
-title: "Streaming、Subgraph 与多 Agent"
-description: "Agent 的一次运行可能持续很久。若前端只等待最终字符串，用户无法区分“系统正在工作”和“系统已经卡死”。 LangGraph 可以流式暴露多个层面的信息："
+title: "LangGraph 如何组织多个 Agent 并流式报告进度？"
+description: "了解怎样用子图组合工作流，以及如何向前端发送业务进度。"
 date: 2026-09-08
 updated: 2026-09-08
 category: "LangGraph"
 tags: ["LangGraph","Streaming","Subgraph","Multi-Agent"]
 cover: "/images/covers/shader-light.webp"
-coverAlt: "Streaming、Subgraph 与多 Agent封面"
+coverAlt: "LangGraph 如何组织多个 Agent 并流式报告进度？封面"
 featured: false
 draft: false
 ---

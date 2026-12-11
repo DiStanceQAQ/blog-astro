@@ -1,11 +1,11 @@
 ---
-title: "3.0 什么是 API？后端是为了什么？"
-description: "API 是 Application Programming Interface（应用程序编程接口）。它规定一段软件如何请求另一段软件的能力，以及对方会如何回应。 API 的关键不是“联网”，而是接口契约："
+title: "从一次 API 请求理解后端的职责"
+description: "跟着请求走一遍后端，理解 API 契约、业务逻辑和数据存储的分工。"
 date: 2026-09-07
 category: "全栈基础"
 tags: ["计算机基础","Web"]
 cover: "/images/covers/editorial-architecture.webp"
-coverAlt: "3.0 什么是 API？后端是为了什么？封面"
+coverAlt: "从一次 API 请求理解后端的职责封面"
 featured: false
 draft: false
 ---
@@ -167,7 +167,7 @@ Content-Type: application/json
 | 权限 | 哪类身份可以调用或看到哪些字段 |
 | 兼容性 | 字段新增、废弃与版本升级策略 |
 
-HTTP 只是传递这份契约的常用载体，详见 [3.1 HTTP](/blog/3-1-http)。
+HTTP 只是传递这份契约的常用载体，详见 [拆开一条 HTTP 请求和响应看看](/blog/3-1-http)。
 
 ---
 
@@ -292,7 +292,7 @@ stateDiagram-v2
 8. 金额使用最小货币单位的整数或精确小数，避免浮点误差。
 9. 关键操作建立审计记录和可恢复策略。
 
-框架可以提供工具，但不会替你自动设计正确权限和业务规则，见 [3.2 后端框架做了哪些事？](/blog/3-2-后端框架做了哪些事)。
+框架可以提供工具，但不会替你自动设计正确权限和业务规则，见 [后端框架替你处理了哪些请求细节？](/blog/3-2-后端框架做了哪些事)。
 
 ---
 

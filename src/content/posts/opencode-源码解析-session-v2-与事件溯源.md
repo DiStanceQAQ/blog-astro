@@ -1,12 +1,12 @@
 ---
-title: "OpenCode 源码解析：Session V2 与事件溯源"
-description: "Session V2 最值得关注的变化，不是类型名后多了一个 V2，而是它重新定义了会话执行的可靠性边界：用户输入先成为持久事实，随后才唤醒执行；模型与工具产生事件，Projector 再把事件变成可查询的消息状态。 经典 loop 可"
+title: "OpenCode 的 Session V2 如何用事件还原会话？"
+description: "沿着接收消息、安排执行和记录事件的路径，理解会话状态与重试语义。"
 date: 2026-09-08
 updated: 2026-09-08
 category: "OpenCode 源码"
 tags: ["OpenCode","Agent","Session-V2","Event-Sourcing","源码阅读"]
 cover: "/images/covers/spatial-web.webp"
-coverAlt: "OpenCode 源码解析：Session V2 与事件溯源封面"
+coverAlt: "OpenCode 的 Session V2 如何用事件还原会话？封面"
 featured: false
 draft: false
 ---

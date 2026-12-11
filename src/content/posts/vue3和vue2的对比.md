@@ -1,6 +1,6 @@
 ---
-title: "Vue3和Vue2的对比"
-description: "从使用的角度，不讲底层"
+title: "从 Vue 2 到 Vue 3，日常写法有哪些变化？"
+description: "对照组件写法，比较响应式数据、生命周期、组件通信和逻辑复用的变化。"
 date: 2025-12-19
 updated: 2025-12-19
 category: "前端"

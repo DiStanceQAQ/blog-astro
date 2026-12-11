@@ -1,11 +1,11 @@
 ---
-title: "4.6 NoSQL 什么时候有价值"
-description: "NoSQL 更接近“Not Only SQL”：它泛指不以传统关系模型作为唯一核心的数据系统。这个标签下面的产品差异极大： 因此，真正有意义的问题不是“SQL 还是 NoSQL”，而是："
+title: "什么时候值得用 NoSQL？从访问模式选数据库"
+description: "比较文档、键值、宽列和图数据库，理解不同模型适合哪些查询和负载。"
 date: 2026-09-07
 category: "全栈基础"
 tags: ["计算机基础","数据库"]
 cover: "/images/covers/editorial-architecture.webp"
-coverAlt: "4.6 NoSQL 什么时候有价值封面"
+coverAlt: "什么时候值得用 NoSQL？从访问模式选数据库封面"
 featured: false
 draft: false
 ---

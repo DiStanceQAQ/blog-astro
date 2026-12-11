@@ -1,11 +1,11 @@
 ---
-title: "2.7 CSS：布局、响应式与渲染"
-description: "CSS（Cascading Style Sheets）描述元素在不同设备、内容和状态下如何呈现。浏览器综合： 好的 CSS 通常描述关系，例如“卡片至少 16rem，能放几个就放几个”，而不是给每个元素写死屏幕坐标。"
+title: "CSS 如何决定元素的位置与大小？"
+description: "从盒模型和文档流说起，用 Flexbox、Grid 和响应式规则组织页面。"
 date: 2026-09-07
 category: "全栈基础"
 tags: ["计算机基础","前端"]
 cover: "/images/covers/editorial-architecture.webp"
-coverAlt: "2.7 CSS：布局、响应式与渲染封面"
+coverAlt: "CSS 如何决定元素的位置与大小？封面"
 featured: false
 draft: false
 ---
@@ -413,7 +413,7 @@ flowchart LR
 
 ## 小练习
 
-给 [2.6 HTML：内容、结构与语义](/blog/2-6-html-内容-结构与语义) 的练习页面增加样式：正文最大行宽合理，课程卡片自动换列，表单在窄屏单列、宽屏两列，键盘焦点清楚，并尊重 reduced motion。不要用绝对定位搭整页布局。
+给 [怎样用 HTML 写出结构清楚的网页？](/blog/2-6-html-内容-结构与语义) 的练习页面增加样式：正文最大行宽合理，课程卡片自动换列，表单在窄屏单列、宽屏两列，键盘焦点清楚，并尊重 reduced motion。不要用绝对定位搭整页布局。
 
 ## 延伸阅读
 

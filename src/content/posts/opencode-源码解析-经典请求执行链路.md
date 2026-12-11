@@ -1,12 +1,12 @@
 ---
-title: "OpenCode 源码解析：经典请求执行链路"
-description: "这篇只追踪 packages/opencode 中的经典执行栈。目标是回答一个具体问题：用户输入“读取 README 并总结”后，系统怎样从一条消息走到工具调用，再走到最终回答？ 真正的源码比这段伪代码多出的部分，几乎都在处理可靠性：权"
+title: "OpenCode 如何读完 README 再回答你？"
+description: "追踪经典执行栈里的一次请求，从接收消息、调用工具一直走到生成回答。"
 date: 2026-09-08
 updated: 2026-09-08
 category: "OpenCode 源码"
 tags: ["OpenCode","Agent","源码阅读","Agent-Loop"]
 cover: "/images/covers/spatial-web.webp"
-coverAlt: "OpenCode 源码解析：经典请求执行链路封面"
+coverAlt: "OpenCode 如何读完 README 再回答你？封面"
 featured: false
 draft: false
 ---

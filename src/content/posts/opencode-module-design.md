@@ -1,6 +1,6 @@
 ---
-title: "OpenCode 源码解析：模块设计"
-description: "opencode源码解析——总体概览 讨论系统分层；这篇只讨论模块边界：每个模块拥有哪部分事实、依赖谁，以及为什么不能随意合并。 读一个模块时，可以连续问四个问题："
+title: "OpenCode 的模块怎么分工？"
+description: "沿着经典执行栈和 Session V2 的依赖关系，看模块之间如何传递数据、协调执行。"
 date: 2026-07-27
 updated: 2026-09-08
 category: "源码解析"

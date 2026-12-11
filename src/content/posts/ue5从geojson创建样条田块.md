@@ -1,6 +1,6 @@
 ---
-title: "【UE5】从GeoJSON创建样条田块"
-description: "AI教我学UE之python自动化创建Actor"
+title: "在 UE5 中把 GeoJSON 农田边界转成样条"
+description: "用脚本导入 GeoJSON 的多边形边界，再接入 PCG 工作流。"
 date: 2026-01-13
 updated: 2026-01-17
 category: "三维可视化"

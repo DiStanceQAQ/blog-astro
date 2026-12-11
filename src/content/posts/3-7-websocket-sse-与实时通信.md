@@ -1,11 +1,11 @@
 ---
-title: "3.7 WebSocket、SSE 与实时通信"
-description: "“实时”不是毫秒越小越好，而是业务能接受的最大延迟： 长连接会增加服务器连接数、状态、部署和恢复复杂度。如果每分钟更新一次，5～15 秒轮询可能比维护 WebSocket 更可靠、更便宜。"
+title: "网页需要实时更新时，怎么选轮询、SSE 或 WebSocket？"
+description: "比较三种通信方式的适用场景，并考虑断线重连和重新同步。"
 date: 2026-09-07
 category: "全栈基础"
 tags: ["计算机基础","Web"]
 cover: "/images/covers/editorial-architecture.webp"
-coverAlt: "3.7 WebSocket、SSE 与实时通信封面"
+coverAlt: "网页需要实时更新时，怎么选轮询、SSE 或 WebSocket？封面"
 featured: false
 draft: false
 ---
@@ -461,9 +461,9 @@ connections: 当前已知连接集合
 
 ## 延伸阅读
 
-- [2.9 异步、事件循环与 Promise](/blog/2-9-异步-事件循环与-promise)
-- [4.5 Redis、缓存与数据一致性](/blog/4-5-redis-缓存与数据一致性)
-- [6.2 扩容、负载均衡与高可用](/blog/6-2-扩容-负载均衡与高可用)
+- [一段异步 JavaScript 会按什么顺序执行？](/blog/2-9-异步-事件循环与-promise)
+- [用了 Redis 缓存，怎样避免读到旧数据？](/blog/4-5-redis-缓存与数据一致性)
+- [单台服务器扛不住了，系统怎么扩容？](/blog/6-2-扩容-负载均衡与高可用)
 - [MDN：WebSocket](https://developer.mozilla.org/zh-CN/docs/Web/API/WebSocket)
 - [MDN：Using server-sent events](https://developer.mozilla.org/zh-CN/docs/Web/API/Server-sent_events/Using_server-sent_events)
 - [WebSockets Standard](https://websockets.spec.whatwg.org/)

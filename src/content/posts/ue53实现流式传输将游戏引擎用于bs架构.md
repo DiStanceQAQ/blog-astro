@@ -1,6 +1,6 @@
 ---
-title: "UE5.3实现流式传输，将游戏引擎用于B/S架构"
-description: "UE5.3实现流式传输，将游戏引擎用于B/S架构"
+title: "怎样通过浏览器访问 UE 5.3 项目？"
+description: "对照 WebAssembly 和 Pixel Streaming 两种思路，记录浏览器访问 UE 项目的实现路径。"
 date: 2026-01-17
 updated: 2026-01-17
 category: "三维可视化"

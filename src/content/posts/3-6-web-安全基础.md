@@ -1,11 +1,11 @@
 ---
-title: "3.6 Web 安全基础"
-description: "工程安全的目标是：在明确成本和场景下，降低攻击成功概率、限制影响范围、尽快发现问题并能够恢复。 安全措施也可能冲突：详细日志有助调查，却可能泄露隐私；更严格验证提高安全，却可能让账户恢复困难。需要明确取舍，而不是堆叠口号。"
+title: "Web 应用的安全边界在哪里？"
+description: "从威胁模型和客户端信任边界入手，认识输入验证、输出编码等防护职责。"
 date: 2026-09-07
 category: "全栈基础"
 tags: ["计算机基础","Web"]
 cover: "/images/covers/editorial-architecture.webp"
-coverAlt: "3.6 Web 安全基础封面"
+coverAlt: "Web 应用的安全边界在哪里？封面"
 featured: false
 draft: false
 ---
@@ -219,7 +219,7 @@ sequenceDiagram
     A->>A: 必须验证 CSRF / Origin / 权限
 ```
 
-CORS 主要控制脚本读取跨源响应；某些请求即使响应读不到，也可能已经产生副作用。详见 [3.3 前后端通信、跨域问题](/blog/3-3-前后端通信-跨域问题)。
+CORS 主要控制脚本读取跨源响应；某些请求即使响应读不到，也可能已经产生副作用。详见 [为什么浏览器会报跨域错误？](/blog/3-3-前后端通信-跨域问题)。
 
 ---
 
@@ -235,7 +235,7 @@ CORS 主要控制脚本读取跨源响应；某些请求即使响应读不到，
 - 批量接口、导出接口和 WebSocket 消息漏做权限；
 - 服务之间默认彼此全信任。
 
-服务端应按“主体 + 资源 + 动作 + 上下文”逐项授权，默认拒绝并测试拒绝路径，详见 [3.4 身份认证与权限控制](/blog/3-4-身份认证与权限控制)。
+服务端应按“主体 + 资源 + 动作 + 上下文”逐项授权，默认拒绝并测试拒绝路径，详见 [登录之后，系统怎么判断你有权操作？](/blog/3-4-身份认证与权限控制)。
 
 随机 ID、未公开链接和复杂前端流程只能降低偶然发现，不能形成授权。
 
@@ -419,7 +419,7 @@ HTTPS 保护传输通道，但服务器端的 SQL 注入、越权和恶意业务
 
 安全事件日志需要防篡改、访问控制、时间同步、保留策略和告警。日志不是存得越多越安全。
 
-可观测性详见 [5.2 日志、指标与链路追踪](/blog/5-2-日志-指标与链路追踪)。
+可观测性详见 [线上请求变慢时，日志、指标和链路追踪怎么看？](/blog/5-2-日志-指标与链路追踪)。
 
 ---
 
@@ -463,8 +463,8 @@ flowchart LR
 
 ## 延伸阅读
 
-- [3.4 身份认证与权限控制](/blog/3-4-身份认证与权限控制)
-- [3.5 Cookie、Session、JWT 与 OAuth](/blog/3-5-cookie-session-jwt-与-oauth)
+- [登录之后，系统怎么判断你有权操作？](/blog/3-4-身份认证与权限控制)
+- [网站如何记住登录？Cookie、Session、JWT 与 OAuth](/blog/3-5-cookie-session-jwt-与-oauth)
 - [OWASP Cheat Sheet Series](https://cheatsheetseries.owasp.org/)
 - [OWASP Application Security Verification Standard](https://owasp.org/www-project-application-security-verification-standard/)
 - [MDN：Content Security Policy](https://developer.mozilla.org/zh-CN/docs/Web/HTTP/Guides/CSP)

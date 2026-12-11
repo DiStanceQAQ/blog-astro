@@ -1,12 +1,12 @@
 ---
-title: "OpenCode 源码解析：工具、权限与 MCP"
-description: "模型不能直接读文件、执行命令或访问 MCP Server。它只能产生结构化的工具调用意图；OpenCode 负责决定工具是否可见、参数是否合法、操作是否允许，以及结果怎样进入下一轮模型上下文。 经典工具规范位于 packages/ope"
+title: "从注册到调用：OpenCode 如何管理工具和权限？"
+description: "跟着一次工具调用，理解工具注册、可用性筛选、权限检查和 MCP 接入。"
 date: 2026-09-08
 updated: 2026-09-08
 category: "OpenCode 源码"
 tags: ["OpenCode","Agent","源码阅读","Tool-Calling","MCP"]
 cover: "/images/covers/spatial-web.webp"
-coverAlt: "OpenCode 源码解析：工具、权限与 MCP封面"
+coverAlt: "从注册到调用：OpenCode 如何管理工具和权限？封面"
 featured: false
 draft: false
 ---

@@ -1,11 +1,11 @@
 ---
-title: "1.1 shell，终端（Terminal），CLI"
-description: "在电脑上验证这些概念，可以试试以下操作（以 Mac 为例）： 输入 ps -p $$ -o comm=。$$ 是当前 Shell 的进程号。"
+title: "在终端敲下一条命令后，Shell 做了什么？"
+description: "通过几个动手实验，分清终端、Shell 和 CLI，再理解路径、环境变量和管道。"
 date: 2026-09-09
 category: "全栈基础"
 tags: ["计算机基础"]
 cover: "/images/covers/editorial-architecture.webp"
-coverAlt: "1.1 shell，终端（Terminal），CLI封面"
+coverAlt: "在终端敲下一条命令后，Shell 做了什么？封面"
 featured: false
 draft: false
 ---
@@ -276,7 +276,7 @@ npm run build
 | 输出被下一条命令吞掉                  | stdout/stderr 是否分别重定向，管道中哪一步失败    |
 | 脚本在自己电脑正常、CI 失败             | Shell 类型、工具版本、环境变量和当前目录是否一致       |
 
-Shell、进程、权限等底层机制可继续阅读 [1.3 操作系统](/blog/1-3-操作系统)；网络命令背后的机制见 [1.2 计算机之间的通信：网络](/blog/1-2-计算机之间的通信-网络)；Git 命令实践见 [2.0 使用Git管理代码](/blog/2-0-使用-git-管理代码)。
+Shell、进程、权限等底层机制可继续阅读 [操作系统替应用做了什么：进程、内存与文件](/blog/1-3-操作系统)；网络命令背后的机制见 [从输入网址到打开网页：一次请求如何穿过网络](/blog/1-2-计算机之间的通信-网络)；Git 命令实践见 [2.0 使用Git管理代码](/blog/2-0-使用-git-管理代码)。
 
 ## 延伸阅读
 

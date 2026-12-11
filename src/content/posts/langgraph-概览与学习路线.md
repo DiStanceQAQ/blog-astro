@@ -1,12 +1,12 @@
 ---
-title: "LangGraph 概览与学习路线"
-description: "LangGraph 是一个用来编排有状态、可循环、可暂停、可恢复任务的运行时。 它并不负责让模型“更聪明”，而是负责让模型与普通代码在一个可控流程里协作：哪一步调用模型、哪一步查数据库、失败后从哪里重试、何时等待人工审批、恢复时沿用哪份"
+title: "LangGraph 解决什么问题？从工作流到 Agent"
+description: "从状态、节点和边入门，了解何时需要 LangGraph，以及接下来可以学什么。"
 date: 2026-09-08
 updated: 2026-09-08
 category: "LangGraph"
 tags: ["LangGraph","Agent","Python"]
 cover: "/images/covers/shader-light.webp"
-coverAlt: "LangGraph 概览与学习路线封面"
+coverAlt: "LangGraph 解决什么问题？从工作流到 Agent封面"
 featured: false
 draft: false
 ---

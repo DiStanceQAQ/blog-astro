@@ -1,6 +1,6 @@
 ---
-title: "React Native 开发环境搭建"
-description: "总的来说，React Native 的开发流程步骤分为大4步： 1、安装依赖——Node 和 JDK。"
+title: "如何搭建 React Native 的 Android 开发环境？"
+description: "梳理 Node、JDK、Android Studio 与 SDK 的安装和环境配置。"
 date: 2026-07-27
 category: "移动开发"
 tags: ["React Native","Android","Node.js","JDK"]

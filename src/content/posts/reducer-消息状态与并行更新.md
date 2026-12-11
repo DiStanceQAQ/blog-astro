@@ -1,12 +1,12 @@
 ---
-title: "Reducer、消息状态与并行更新"
-description: "节点返回的不是完整新状态，而是对某些字段的更新。Reducer 决定一条更新如何与旧值合并： 如果一个字段没有声明 Reducer，默认行为通常是覆盖："
+title: "LangGraph 的并行节点怎样合并状态？"
+description: "用 Reducer 定义字段合并规则，看看普通状态和消息列表该怎样处理。"
 date: 2026-09-08
 updated: 2026-09-08
 category: "LangGraph"
 tags: ["LangGraph","Reducer","并发","State"]
 cover: "/images/covers/shader-light.webp"
-coverAlt: "Reducer、消息状态与并行更新封面"
+coverAlt: "LangGraph 的并行节点怎样合并状态？封面"
 featured: false
 draft: false
 ---

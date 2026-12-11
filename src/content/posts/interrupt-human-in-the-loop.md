@@ -1,12 +1,12 @@
 ---
-title: "Interrupt：Human-in-the-loop"
-description: "interrupt() 会让图在节点内部暂停，将一份 JSON 可序列化的请求暴露给外部，并通过 Checkpointer 保存当前位置。外部可以几秒、几小时甚至几天后再提交决定，图使用同一 threadid 恢复。 它适用于外部世界需"
+title: "怎样让 LangGraph 暂停，等人审批后再继续？"
+description: "从一个审批流程理解 interrupt 的暂停与恢复，以及节点重新执行时的注意事项。"
 date: 2026-09-08
 updated: 2026-09-08
 category: "LangGraph"
 tags: ["LangGraph","Interrupt","Human-in-the-loop","安全"]
 cover: "/images/covers/shader-light.webp"
-coverAlt: "Interrupt：Human-in-the-loop封面"
+coverAlt: "怎样让 LangGraph 暂停，等人审批后再继续？封面"
 featured: false
 draft: false
 ---

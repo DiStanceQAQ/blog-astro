@@ -1,11 +1,11 @@
 ---
-title: "3.5 Cookie、Session、JWT 与 OAuth"
-description: "Cookie 可以携带 Session ID，也可以携带其他偏好；Session ID 是 token，但不必是 JWT；JWT 可以放 Cookie，也可以放 Authorization 头；OAuth access token 也不"
+title: "网站如何记住登录？Cookie、Session、JWT 与 OAuth"
+description: "从 HTTP 无状态说起，区分会话、令牌与开放授权，并理解它们如何配合。"
 date: 2026-09-07
 category: "全栈基础"
 tags: ["计算机基础","Web"]
 cover: "/images/covers/editorial-architecture.webp"
-coverAlt: "3.5 Cookie、Session、JWT 与 OAuth封面"
+coverAlt: "网站如何记住登录？Cookie、Session、JWT 与 OAuth封面"
 featured: false
 draft: false
 ---
@@ -117,7 +117,7 @@ Set-Cookie: __Host-session=<random>; Path=/; Secure; HttpOnly; SameSite=Lax
 
 删除 Cookie 时，要使用与设置时匹配的 name、Domain、Path，并让其过期。只删除前端状态而未撤销服务器 Session，旧 Cookie 副本仍可能有效。
 
-跨域与凭据见 [3.3 前后端通信、跨域问题](/blog/3-3-前后端通信-跨域问题)。
+跨域与凭据见 [为什么浏览器会报跨域错误？](/blog/3-3-前后端通信-跨域问题)。
 
 ---
 
@@ -372,8 +372,8 @@ HttpOnly Cookie 降低直接窃取 token 的风险，却不能让 XSS 无害：�
 
 ## 延伸阅读
 
-- [3.4 身份认证与权限控制](/blog/3-4-身份认证与权限控制)
-- [2.11 浏览器存储、缓存与安全边界](/blog/2-11-浏览器存储-缓存与安全边界)
+- [登录之后，系统怎么判断你有权操作？](/blog/3-4-身份认证与权限控制)
+- [浏览器把数据存在哪？从 Cookie 到 IndexedDB](/blog/2-11-浏览器存储-缓存与安全边界)
 - [RFC 9700：OAuth 2.0 Security Best Current Practice](https://datatracker.ietf.org/doc/html/rfc9700)
 - [RFC 7636：PKCE](https://datatracker.ietf.org/doc/html/rfc7636)
 - [OpenID Connect Core](https://openid.net/specs/openid-connect-core-1_0.html)

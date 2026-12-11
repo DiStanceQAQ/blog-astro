@@ -1,12 +1,12 @@
 ---
-title: "Functional API：entrypoint 与 task"
-description: "Graph API 要显式声明 State、节点和边，适合控制流复杂、需要可视化的系统。但有些现有 Python 程序已经用 if、for、函数调用表达得很清楚，只想增加： Functional API 就是为这种情况准备的。它保留普通"
+title: "怎样用 LangGraph 的函数式 API 写工作流？"
+description: "用 entrypoint 和 task 组织工作流，理解并发、恢复与副作用的边界。"
 date: 2026-09-08
 updated: 2026-09-08
 category: "LangGraph"
 tags: ["LangGraph","Functional-API","Durable-Execution"]
 cover: "/images/covers/shader-light.webp"
-coverAlt: "Functional API：entrypoint 与 task封面"
+coverAlt: "怎样用 LangGraph 的函数式 API 写工作流？封面"
 featured: false
 draft: false
 ---

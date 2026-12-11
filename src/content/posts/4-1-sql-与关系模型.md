@@ -1,11 +1,11 @@
 ---
-title: "4.1 SQL 与关系模型"
-description: "关系模型把数据表示为一组关系（relation）。在工程中，关系通常表现为表： enrollments 表表达“用户参加课程”这段关系。它让用户和课程可以各自独立存在，又能建立多对多联系。"
+title: "一条 SQL 查询是怎样从表里找出结果的？"
+description: "理解关系模型、查询的逻辑执行顺序、NULL 和 JOIN。"
 date: 2026-09-07
 category: "全栈基础"
 tags: ["计算机基础","数据库"]
 cover: "/images/covers/editorial-architecture.webp"
-coverAlt: "4.1 SQL 与关系模型封面"
+coverAlt: "一条 SQL 查询是怎样从表里找出结果的？封面"
 featured: false
 draft: false
 ---
@@ -237,7 +237,7 @@ WHERE expires_at < CURRENT_TIMESTAMP;
 
 > **> `UPDATE` 或 `DELETE` 忘记写 `WHERE`，可能修改整张表。执行重要修改前，先用相同条件运行 `SELECT` 检查目标行，并在事务中操作。**
 
-多步修改需要放入事务，详见 [4.4 事务、并发与隔离级别](/blog/4-4-事务-并发与隔离级别)。
+多步修改需要放入事务，详见 [数据库事务怎样处理并发修改？](/blog/4-4-事务-并发与隔离级别)。
 
 ---
 
@@ -321,7 +321,7 @@ sql = "SELECT * FROM users WHERE email = '" + input + "'"
 SELECT id, name FROM users WHERE email = $1;
 ```
 
-参数的值与 SQL 结构分开传输，数据库不会把用户输入重新解释为 SQL 语法。参数化是防注入的基础，而“手动替换引号”并不可靠。参见 [3.6 Web 安全基础](/blog/3-6-web-安全基础)。
+参数的值与 SQL 结构分开传输，数据库不会把用户输入重新解释为 SQL 语法。参数化是防注入的基础，而“手动替换引号”并不可靠。参见 [Web 应用的安全边界在哪里？](/blog/3-6-web-安全基础)。
 
 ---
 
@@ -355,7 +355,7 @@ SELECT * FROM orders WHERE user_id = 42;
 - 是否出现不必要的全表扫描或排序；
 - 查询本身是否返回了过多数据。
 
-索引原理详见 [4.3 索引为什么能加速查询](/blog/4-3-索引为什么能加速查询)。
+索引原理详见 [索引为什么能加速查询？](/blog/4-3-索引为什么能加速查询)。
 
 ---
 

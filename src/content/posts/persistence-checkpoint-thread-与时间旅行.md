@@ -1,12 +1,12 @@
 ---
-title: "Persistence：Checkpoint、Thread 与时间旅行"
-description: "没有持久化时，图只存在于当前进程内：程序崩溃、部署重启或等待人工输入，执行上下文都可能丢失。 LangGraph 通过 Checkpointer 在执行过程中保存 State 快照，从而支持："
+title: "LangGraph 怎么从检查点恢复工作流？"
+description: "理解 Thread 和 Checkpoint 的关系，并用旧状态重新执行后续步骤。"
 date: 2026-09-08
 updated: 2026-09-08
 category: "LangGraph"
 tags: ["LangGraph","Persistence","Checkpoint","Durable-Execution"]
 cover: "/images/covers/shader-light.webp"
-coverAlt: "Persistence：Checkpoint、Thread 与时间旅行封面"
+coverAlt: "LangGraph 怎么从检查点恢复工作流？封面"
 featured: false
 draft: false
 ---

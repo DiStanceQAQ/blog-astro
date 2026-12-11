@@ -1,12 +1,12 @@
 ---
-title: "OpenCode 源码解析：消息、上下文与压缩"
-description: "理解 Agent“记忆”的第一步，是把三个东西分开：数据库中的完整记录、OpenCode 内部的消息结构、某一次请求真正发给模型的上下文。它们有关联，但绝不是同一个对象。 但编程 Agent 的中间过程还包括："
+title: "OpenCode 如何把对话历史变成模型上下文？"
+description: "看消息和工具事件如何持久化，哪些信息会进入模型请求，以及历史何时被压缩。"
 date: 2026-09-08
 updated: 2026-09-08
 category: "OpenCode 源码"
 tags: ["OpenCode","Agent","源码阅读","Context","Compaction"]
 cover: "/images/covers/spatial-web.webp"
-coverAlt: "OpenCode 源码解析：消息、上下文与压缩封面"
+coverAlt: "OpenCode 如何把对话历史变成模型上下文？封面"
 featured: false
 draft: false
 ---

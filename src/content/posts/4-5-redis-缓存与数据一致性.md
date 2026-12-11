@@ -1,11 +1,11 @@
 ---
-title: "4.5 Redis、缓存与数据一致性"
-description: "Redis 把常用数据放在内存中，并通过网络提供一组针对数据结构的原子操作。它的价值不只是 key - value，还在于服务端理解值的结构： 例如排行榜不必每次把所有分数取回应用排序："
+title: "用了 Redis 缓存，怎样避免读到旧数据？"
+description: "从 Cache-Aside 的读写顺序入手，理解缓存失效、过期与数据库一致性。"
 date: 2026-09-07
 category: "全栈基础"
 tags: ["计算机基础","数据库"]
 cover: "/images/covers/editorial-architecture.webp"
-coverAlt: "4.5 Redis、缓存与数据一致性封面"
+coverAlt: "用了 Redis 缓存，怎样避免读到旧数据？封面"
 featured: false
 draft: false
 ---
@@ -266,7 +266,7 @@ flowchart TB
 session:<opaque-id> -> { userId, permissionsVersion, expiresAt }
 ```
 
-适合集中管理登录状态和撤销会话。要设置过期时间、Cookie 安全属性，并考虑 Redis 故障时的登录体验。参见 [3.5 Cookie、Session、JWT 与 OAuth](/blog/3-5-cookie-session-jwt-与-oauth)。
+适合集中管理登录状态和撤销会话。要设置过期时间、Cookie 安全属性，并考虑 Redis 故障时的登录体验。参见 [网站如何记住登录？Cookie、Session、JWT 与 OAuth](/blog/3-5-cookie-session-jwt-与-oauth)。
 
 ### 9.2 限流
 

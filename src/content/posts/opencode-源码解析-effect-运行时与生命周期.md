@@ -1,12 +1,12 @@
 ---
-title: "OpenCode 源码解析：Effect 运行时与生命周期"
-description: "OpenCode 中的 Effect 不是为了把 TypeScript 写成“函数式风格”这么简单。它主要用来统一描述四件事：需要哪些依赖、可能怎样失败、怎样并发、结束时怎样清理。 例如可以把“按 ID 查会话”理解为："
+title: "OpenCode 如何用 Effect 管理服务和生命周期？"
+description: "从 Service、Layer 和运行时入手，看应用级服务与项目级状态如何装配和释放。"
 date: 2026-09-08
 updated: 2026-09-08
 category: "OpenCode 源码"
 tags: ["OpenCode","Effect","TypeScript","源码阅读"]
 cover: "/images/covers/spatial-web.webp"
-coverAlt: "OpenCode 源码解析：Effect 运行时与生命周期封面"
+coverAlt: "OpenCode 如何用 Effect 管理服务和生命周期？封面"
 featured: false
 draft: false
 ---

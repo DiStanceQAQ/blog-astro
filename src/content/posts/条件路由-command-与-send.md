@@ -1,12 +1,12 @@
 ---
-title: "条件路由、Command 与 Send"
-description: "控制流应选择最简单、最能表达业务意图的方式。能用固定边时，不必使用 Command；只有动态任务数量不确定时，才需要 Send。 给路由函数写 Literal[...] 返回类型，不仅改善类型检查，也能帮助图可视化推断可能目的地。"
+title: "LangGraph 怎样决定下一步走哪条分支？"
+description: "对照固定边、条件边、Command 和 Send，理解循环、跨图跳转和动态分发。"
 date: 2026-09-08
 updated: 2026-09-08
 category: "LangGraph"
 tags: ["LangGraph","Command","Send","工作流"]
 cover: "/images/covers/shader-light.webp"
-coverAlt: "条件路由、Command 与 Send封面"
+coverAlt: "LangGraph 怎样决定下一步走哪条分支？封面"
 featured: false
 draft: false
 ---

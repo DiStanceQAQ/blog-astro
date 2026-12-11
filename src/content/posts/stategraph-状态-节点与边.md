@@ -1,12 +1,12 @@
 ---
-title: "StateGraph：状态、节点与边"
-description: "StateGraph 可以理解为一个围绕共享状态运行的状态机： 图不是静态的数据处理管道。它可以分支、汇合、循环、暂停并恢复，因此比传统 DAG 更适合 Agent。"
+title: "用 StateGraph 写一个最小的 LangGraph 工作流"
+description: "从状态、节点和边入手，完成一张可以编译和运行的工作流图。"
 date: 2026-09-08
 updated: 2026-09-08
 category: "LangGraph"
 tags: ["LangGraph","StateGraph","Agent"]
 cover: "/images/covers/shader-light.webp"
-coverAlt: "StateGraph：状态、节点与边封面"
+coverAlt: "用 StateGraph 写一个最小的 LangGraph 工作流封面"
 featured: false
 draft: false
 ---

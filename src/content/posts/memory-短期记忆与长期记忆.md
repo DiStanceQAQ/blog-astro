@@ -1,12 +1,12 @@
 ---
-title: "Memory：短期记忆与长期记忆"
-description: "Agent 的记忆至少涉及三个动作： 如果只是无限追加聊天记录，得到的往往不是更好的记忆，而是更高成本、更慢响应和更多干扰。"
+title: "LangGraph 的记忆该存在哪？从线程状态到长期存储"
+description: "区分当前会话里的短期记忆和跨会话信息，了解状态与 Store 的使用场景。"
 date: 2026-09-08
 updated: 2026-09-08
 category: "LangGraph"
 tags: ["LangGraph","Memory","Checkpointer","Store"]
 cover: "/images/covers/shader-light.webp"
-coverAlt: "Memory：短期记忆与长期记忆封面"
+coverAlt: "LangGraph 的记忆该存在哪？从线程状态到长期存储封面"
 featured: false
 draft: false
 ---

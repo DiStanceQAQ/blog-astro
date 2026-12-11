@@ -1,11 +1,11 @@
 ---
-title: "2.10 TypeScript：类型系统解决了什么"
-description: "TypeScript 在 JavaScript 之上加入静态类型系统和相关语法。工具在运行前检查代码，再生成 JavaScript： TypeScript 的主要价值："
+title: "TypeScript 能在代码运行前发现什么？"
+description: "通过类型推断、联合类型和类型缩小，理解静态类型检查能解决的问题。"
 date: 2026-09-07
 category: "全栈基础"
 tags: ["计算机基础","前端"]
 cover: "/images/covers/editorial-architecture.webp"
-coverAlt: "2.10 TypeScript：类型系统解决了什么封面"
+coverAlt: "TypeScript 能在代码运行前发现什么？封面"
 featured: false
 draft: false
 ---
@@ -443,7 +443,7 @@ type Order =
 
 这样的类型让某些非法组合无法通过检查。类型系统不能保证数据库并发和权限正确，但可以让代码中的业务意图更明确。
 
-领域模型见 [4.2 表、主键、外键与数据建模](/blog/4-2-表-主键-外键与数据建模)。
+领域模型见 [怎样把业务规则设计成数据库的表和约束？](/blog/4-2-表-主键-外键与数据建模)。
 
 ---
 
@@ -464,7 +464,7 @@ type Order =
 
 ## 延伸阅读
 
-- [2.8 JavaScript：语言核心](/blog/2-8-javascript-语言核心)
+- [读懂 JavaScript 的值、类型与变量](/blog/2-8-javascript-语言核心)
 - [3.0 什么是API?后端是为了什么？](/blog/3-0-什么是-api-后端是为了什么)
 - [TypeScript Handbook](https://www.typescriptlang.org/docs/handbook/intro.html)
 - [TypeScript：Narrowing](https://www.typescriptlang.org/docs/handbook/2/narrowing.html)

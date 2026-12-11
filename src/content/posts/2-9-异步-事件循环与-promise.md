@@ -1,11 +1,11 @@
 ---
-title: "2.9 异步、事件循环与 Promise"
-description: "网络、磁盘和用户输入的速度远慢于 CPU。如果程序发出请求后原地占住主线程等待，页面会无法点击、滚动或绘制。 异步的核心是：发起一个暂时不能立即完成的操作，把继续执行所需的信息保存下来；操作完成后，再安排后续代码运行。"
+title: "一段异步 JavaScript 会按什么顺序执行？"
+description: "用输出顺序实验理解调用栈、事件循环、Promise 和 async/await。"
 date: 2026-09-07
 category: "全栈基础"
 tags: ["计算机基础","前端"]
 cover: "/images/covers/editorial-architecture.webp"
-coverAlt: "2.9 异步、事件循环与 Promise封面"
+coverAlt: "一段异步 JavaScript 会按什么顺序执行？封面"
 featured: false
 draft: false
 ---
@@ -418,7 +418,7 @@ Worker 与主线程通过消息传递，普通对象通常要结构化克隆；�
 - 拒绝新任务并要求稍后重试；
 - 扩展消费者，但仍受下游极限约束。
 
-Streams API、异步迭代器和消息队列提供不同层次的流控制。实时通信详见 [3.7 WebSocket、SSE 与实时通信](/blog/3-7-websocket-sse-与实时通信)。
+Streams API、异步迭代器和消息队列提供不同层次的流控制。实时通信详见 [网页需要实时更新时，怎么选轮询、SSE 或 WebSocket？](/blog/3-7-websocket-sse-与实时通信)。
 
 ---
 
@@ -440,8 +440,8 @@ Streams API、异步迭代器和消息队列提供不同层次的流控制。实
 
 ## 延伸阅读
 
-- [2.8 JavaScript：语言核心](/blog/2-8-javascript-语言核心)
-- [3.3 前后端通信、跨域问题](/blog/3-3-前后端通信-跨域问题)
+- [读懂 JavaScript 的值、类型与变量](/blog/2-8-javascript-语言核心)
+- [为什么浏览器会报跨域错误？](/blog/3-3-前后端通信-跨域问题)
 - [MDN：JavaScript 执行模型](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Execution_model)
 - [MDN：Promise](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Promise)
 - [HTML Standard：Event loops](https://html.spec.whatwg.org/multipage/webappapis.html#event-loops)

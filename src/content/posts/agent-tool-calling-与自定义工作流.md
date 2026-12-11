@@ -1,12 +1,12 @@
 ---
-title: "Agent、Tool Calling 与自定义工作流"
-description: "一个工具调用 Agent 通常只做三件事： 这就是经典的 ReAct 式循环在工程上的核心。模型负责决策，运行时负责执行与记录；模型本身并不会直接运行 Python 函数。"
+title: "Agent 如何选择并调用工具？用 LangGraph 搭一个循环"
+description: "对照 create_agent 与自定义工具循环，理解工具契约、参数校验和执行边界。"
 date: 2026-09-08
 updated: 2026-09-08
 category: "LangGraph"
 tags: ["LangGraph","Agent","Tool-Calling","LangChain"]
 cover: "/images/covers/shader-light.webp"
-coverAlt: "Agent、Tool Calling 与自定义工作流封面"
+coverAlt: "Agent 如何选择并调用工具？用 LangGraph 搭一个循环封面"
 featured: false
 draft: false
 ---

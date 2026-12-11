@@ -2,7 +2,7 @@
 import type { GetStaticPaths } from 'astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ArrowIcon from '../../components/ArrowIcon.astro';
-import { getPublishedPosts, postHref, splitDate, uniqueCategories, type Post } from '../../lib/posts';
+import { getPublishedPosts, postHref, postSlug, splitDate, uniqueCategories, type Post } from '../../lib/posts';
 import { withBase } from '../../lib/paths';
 
 export const getStaticPaths = (async () => {
@@ -11,15 +11,40 @@ export const getStaticPaths = (async () => {
 }) satisfies GetStaticPaths;
 interface Props { category: string; posts: Post[] }
 const { category, posts } = Astro.props;
+const chapters = posts.map((post) => {
+  const match = category === '全栈基础' ? /^(\d+)-(\d+)-/.exec(postSlug(post)) : null;
+  return { post, number: match ? `${match[1]}.${match[2]}` : '' };
+});
+if (category === '全栈基础') {
+  chapters.sort((a, b) => {
+    if (!a.number || !b.number) return Number(Boolean(b.number)) - Number(Boolean(a.number));
+    return a.number.localeCompare(b.number, 'zh-CN', { numeric: true });
+  });
+}
 ---
 <BaseLayout title={category} description={`${category}分类下的文章`}>
   <div class="page-shell taxonomy-detail">
     <a class="back-link" href={withBase('/categories')}><ArrowIcon direction="left" />返回分类</a>
     <header class="page-intro"><h1>{category}</h1><p>{posts.length} 篇文章</p></header>
     <section class="archive-section">
-      {posts.map((post) => { const date = splitDate(post.data.date); return (
-        <article class="archive-row"><time class="archive-date"><span class="year">{date.year}</span><span class="short">{date.short}</span></time><div class="archive-copy"><span class="category">{post.data.category}</span><h2><a href={postHref(post)}>{post.data.title}</a></h2>{post.data.description !== post.data.title && <p>{post.data.description}</p>}</div><a class="archive-arrow" href={postHref(post)} aria-label={`阅读${post.data.title}`}><ArrowIcon /></a></article>
-      ); })}
+      {chapters.map(({ post, number }) => {
+        const date = splitDate(post.data.date);
+        return (
+          <article class="archive-row">
+            {number ? (
+              <div class="archive-date"><span class="short">{number}</span></div>
+            ) : (
+              <time class="archive-date"><span class="year">{date.year}</span><span class="short">{date.short}</span></time>
+            )}
+            <div class="archive-copy">
+              <span class="category">{post.data.category}</span>
+              <h2><a href={postHref(post)}>{post.data.title}</a></h2>
+              {post.data.description !== post.data.title && <p>{post.data.description}</p>}
+            </div>
+            <a class="archive-arrow" href={postHref(post)} aria-label={`阅读${post.data.title}`}><ArrowIcon /></a>
+          </article>
+        );
+      })}
     </section>
   </div>
 </BaseLayout>

@@ -1,11 +1,11 @@
 ---
-title: "2.8 JavaScript：语言核心"
-description: "JavaScript 是 ECMAScript 标准定义的编程语言。浏览器提供 DOM、Fetch、定时器、Storage 等 Web API；Node.js 则提供文件、进程和服务端网络 API。 Array.prototype.ma"
+title: "读懂 JavaScript 的值、类型与变量"
+description: "从 null、NaN 和类型转换这些常见疑问入手，理解变量的作用域和语言行为。"
 date: 2026-09-07
 category: "全栈基础"
 tags: ["计算机基础","前端"]
 cover: "/images/covers/editorial-architecture.webp"
-coverAlt: "2.8 JavaScript：语言核心封面"
+coverAlt: "读懂 JavaScript 的值、类型与变量封面"
 featured: false
 draft: false
 ---
@@ -389,7 +389,7 @@ try {
 
 抛出非 Error 值会丢失常见堆栈和结构，通常使用 `throw new Error(...)` 或带 `cause` 的自定义错误。
 
-Promise 的异步错误需要 `await` 或 `.catch()` 处理，详见 [2.9 异步、事件循环与 Promise](/blog/2-9-异步-事件循环与-promise)。
+Promise 的异步错误需要 `await` 或 `.catch()` 处理，详见 [一段异步 JavaScript 会按什么顺序执行？](/blog/2-9-异步-事件循环与-promise)。
 
 ---
 
@@ -411,7 +411,7 @@ import { formatCurrency } from './currency.js';
 
 模块有独立作用域，`import`/`export` 明确依赖关系。顶层代码仍可能产生副作用；导入模块时启动定时器或连接服务会让测试和执行顺序难以控制。
 
-完整内容见 [2.2 前端模块化](/blog/2-2-前端模块化)。
+完整内容见 [当 JavaScript 文件越来越大，怎么拆模块？](/blog/2-2-前端模块化)。
 
 ---
 
@@ -438,7 +438,7 @@ list.addEventListener('click', event => {
 });
 ```
 
-DOM API 处理的是对象树，不应把字符串拼接 HTML 当成默认渲染方式。不可信内容进入 `innerHTML` 会造成 XSS 风险，见 [3.6 Web 安全基础](/blog/3-6-web-安全基础)。
+DOM API 处理的是对象树，不应把字符串拼接 HTML 当成默认渲染方式。不可信内容进入 `innerHTML` 会造成 XSS 风险，见 [Web 应用的安全边界在哪里？](/blog/3-6-web-安全基础)。
 
 ---
 
@@ -459,8 +459,8 @@ DOM API 处理的是对象树，不应把字符串拼接 HTML 当成默认渲染
 
 ## 延伸阅读
 
-- [1.5 编程的基本模型](/blog/1-5-编程的基本模型)
-- [2.9 异步、事件循环与 Promise](/blog/2-9-异步-事件循环与-promise)
-- [2.10 TypeScript：类型系统解决了什么](/blog/2-10-typescript-类型系统解决了什么)
+- [用一个订单理解程序的输入、状态和输出](/blog/1-5-编程的基本模型)
+- [一段异步 JavaScript 会按什么顺序执行？](/blog/2-9-异步-事件循环与-promise)
+- [TypeScript 能在代码运行前发现什么？](/blog/2-10-typescript-类型系统解决了什么)
 - [MDN：JavaScript 指南](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Guide)
 - [ECMAScript Language Specification](https://tc39.es/ecma262/)

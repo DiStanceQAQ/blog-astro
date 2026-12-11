@@ -1,11 +1,11 @@
 ---
-title: "2.6 HTML：内容、结构与语义"
-description: "HTML（HyperText Markup Language）用元素给内容增加结构和含义： 这里不是在告诉浏览器“第一行用 32 像素粗体”，而是在声明：这是一篇文章、一个一级标题和一个段落。视觉外观主要由 CSS 决定。"
+title: "怎样用 HTML 写出结构清楚的网页？"
+description: "从文档骨架、标题和地标入手，理解什么时候该用链接、按钮和图片替代文本。"
 date: 2026-09-07
 category: "全栈基础"
 tags: ["计算机基础","前端"]
 cover: "/images/covers/editorial-architecture.webp"
-coverAlt: "2.6 HTML：内容、结构与语义封面"
+coverAlt: "怎样用 HTML 写出结构清楚的网页？封面"
 featured: false
 draft: false
 ---
@@ -318,7 +318,7 @@ ARIA 改变辅助技术看到的语义，不会自动增加键盘行为、焦点
 - 隐藏输入框不是秘密；它仍会出现在源码和请求中。
 - `disabled` 控件通常不会提交，`readonly` 与它行为不同。
 
-完整威胁见 [3.6 Web 安全基础](/blog/3-6-web-安全基础)。
+完整威胁见 [Web 应用的安全边界在哪里？](/blog/3-6-web-安全基础)。
 
 ---
 
@@ -352,7 +352,7 @@ ARIA 改变辅助技术看到的语义，不会自动增加键盘行为、焦点
 
 ## 延伸阅读
 
-- [2.1 前端是什么](/blog/2-1-前端是什么)
-- [2.7 CSS：布局、响应式与渲染](/blog/2-7-css-布局-响应式与渲染)
+- [浏览器如何把代码变成可交互的网页？](/blog/2-1-前端是什么)
+- [CSS 如何决定元素的位置与大小？](/blog/2-7-css-布局-响应式与渲染)
 - [MDN：使用 HTML 构建内容](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/Structuring_content)
 - [WHATWG HTML Living Standard](https://html.spec.whatwg.org/)

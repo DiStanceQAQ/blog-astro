@@ -1,6 +1,6 @@
 ---
-title: "OpenCode 源码解析：总体概览"
-description: "一次看似简单的“读取文件并解释”会跨过六层： 理解当前源码的关键不是背目录，而是先接受一个事实：本地版本中，成熟的 packages/opencode 执行栈与新的 Session V2 栈正在并存。"
+title: "读懂 OpenCode 的两套会话执行架构"
+description: "对照经典执行栈和 Session V2，梳理运行入口、依赖装配和主要数据流。"
 date: 2026-07-27
 updated: 2026-09-08
 category: "源码解析"
