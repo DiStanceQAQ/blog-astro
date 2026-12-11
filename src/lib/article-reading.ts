@@ -3,15 +3,6 @@ const outline = document.querySelector<HTMLDetailsElement>('.article-outline');
 const sectionLinks = [...document.querySelectorAll<HTMLAnchorElement>('.article-toc-list a')];
 const headings = [...(content?.querySelectorAll<HTMLElement>('h2[id], h3[id]') ?? [])];
 
-for (const heading of headings) {
-  const link = document.createElement('a');
-  link.className = 'heading-link';
-  link.href = `#${encodeURIComponent(heading.id)}`;
-  link.setAttribute('aria-label', `跳转到章节：${heading.textContent}`);
-  link.textContent = '#';
-  heading.append(link);
-}
-
 outline?.addEventListener('click', (event) => {
   if (event.target instanceof Element && event.target.closest('a')) {
     const link = event.target.closest('a');

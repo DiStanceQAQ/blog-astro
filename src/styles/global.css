@@ -239,8 +239,6 @@ html[data-theme="dark"] .theme-icon--moon { display: block; }
   .article-toc { display: block; position: sticky; top: calc(var(--site-header-height) + 24px); align-self: start; max-height: calc(100vh - var(--site-header-height) - 48px); overflow: auto; scrollbar-width: thin; border-inline-start: 1px solid var(--article-border); padding: 3px 7px; }
 }
 .article-content :is(h2, h3)[id] { scroll-margin-top: 20px; }
-.article-content .heading-link { margin-inline-start: 8px; font-size: .7em; text-decoration: none; opacity: .48; }
-.article-content .heading-link:hover, .article-content .heading-link:focus-visible { opacity: 1; }
 .article-code { margin: 1.8em 0; border: 1px solid var(--article-border); border-radius: 8px; overflow: hidden; }
 .article-code-bar { display: flex; justify-content: flex-end; background: var(--surface); border-bottom: 1px solid var(--article-border); }
 .article-code-bar button { min-height: 40px; padding-inline: 14px; font-size: .8125rem; color: var(--white); cursor: pointer; }
