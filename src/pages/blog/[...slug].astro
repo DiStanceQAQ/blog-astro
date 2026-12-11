@@ -38,30 +38,33 @@ const jsonLd = {
       {post.data.description !== post.data.title && <p class="article-dek">{post.data.description}</p>}
     </header>
     {toc.length > 0 && (
-      <details class="article-outline">
+      <details class="article-outline" id="article-outline">
         <summary>文章目录</summary>
         <ArticleToc headings={toc} />
       </details>
     )}
     <div class="article-reading">
-      <div class="article-content"><Content /></div>
+      <div class="article-column">
+        <div class="article-content"><Content /></div>
+        <footer class="article-end">
+          <div class="article-navigation">
+            <a href={withBase('/blogs')}><ArrowIcon direction="left" /> 全部文章</a>
+            <a href="#article-top">回到顶部 ↑</a>
+          </div>
+          {next.id !== post.id && (
+            <a class="article-next" href={postHref(next)}>
+              <span><small>下一篇</small>{next.data.title}</span><ArrowIcon />
+            </a>
+          )}
+        </footer>
+      </div>
       {toc.length > 0 && (
         <aside class="article-toc" aria-label="章节导航">
+          <p class="article-toc-title">本页目录</p>
           <ArticleToc headings={toc} />
         </aside>
       )}
     </div>
-    <footer class="article-end">
-      <div class="article-navigation">
-        <a href={withBase('/blogs')}><ArrowIcon direction="left" /> 全部文章</a>
-        <a href="#article-top">回到顶部 ↑</a>
-      </div>
-      {next.id !== post.id && (
-        <a class="article-next" href={postHref(next)}>
-          <span><small>下一篇</small>{next.data.title}</span><ArrowIcon />
-        </a>
-      )}
-    </footer>
   </article>
   <ImageLightbox />
 </BaseLayout>
