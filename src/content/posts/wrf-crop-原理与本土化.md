@@ -8,7 +8,7 @@ tags: ["毕业论文","WRF","本土化","研究笔记"]
 cover: "/images/covers/spatial-web.webp"
 coverAlt: "WRF-Crop 原理与本土化封面"
 featured: false
-draft: false
+draft: true
 ---
 ## 为什么气象模型需要作物过程
 

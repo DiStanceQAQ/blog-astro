@@ -18,6 +18,13 @@ export function postHref(post: Post) {
   return withBase(`/blog/${postSlug(post)}`);
 }
 
+export function postThumbnail(post: Post) {
+  // Use the rendered body so Markdown examples and generated covers do not become thumbnails.
+  const body = post.rendered?.html.replace(/<!--[\s\S]*?-->/g, '') ?? '';
+  const source = body.match(/<img\b[^>]*?\ssrc\s*=\s*(?:"([^"]+)"|'([^']+)')/i);
+  return (source?.[1] ?? source?.[2])?.replaceAll('&amp;', '&');
+}
+
 export function formatDate(date: Date) {
   return new Intl.DateTimeFormat('zh-CN', {
     year: 'numeric',

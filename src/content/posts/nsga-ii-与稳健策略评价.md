@@ -8,7 +8,7 @@ tags: ["毕业论文","NSGA-II","多目标优化","研究笔记"]
 cover: "/images/covers/spatial-web.webp"
 coverAlt: "NSGA-II 与稳健策略评价封面"
 featured: false
-draft: false
+draft: true
 ---
 ## 为什么没有一个天然的“最优方案”
 

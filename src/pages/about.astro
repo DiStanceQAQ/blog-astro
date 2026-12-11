@@ -9,8 +9,11 @@ const categories = listedCategories(await getPublishedPosts());
 <BaseLayout title="关于" description="刘家宁的个人博客，记录前端、地图可视化与 Agent 开发。">
   <article class="about page-shell">
     <header class="intro">
-      <h1>你好，我是{SITE.author}。</h1>
-      <p>测绘出身，做过前端，现在是产品经理</p>
+      <div>
+        <h1>你好，我是{SITE.author}。</h1>
+        <p>测绘出身，做过前端，现在是产品经理</p>
+      </div>
+      <img class="about-avatar" src={withBase('/images/home-avatar.webp')} alt="" width="120" height="120" />
     </header>
 
     <section aria-labelledby="blog">
@@ -38,23 +41,33 @@ const categories = listedCategories(await getPublishedPosts());
 <style>
   .about {
     max-width: 760px;
-    padding-block: clamp(36px, 7vw, 94px) 88px;
+    padding-block: clamp(28px, min(5vw, 7vh), 64px) 26px;
     overflow-wrap: anywhere;
   }
   h1, h2 { font-family: var(--display-font); color: var(--white); }
   h1 { font-size: clamp(2rem, 4.6vw, 3.65rem); line-height: 1.2; letter-spacing: -.045em; text-wrap: balance; }
   h2 { font-size: 1.5rem; }
   p { margin-top: 12px; font-size: 1rem; line-height: 1.85; color: var(--slate); }
-  .intro p { margin-top: 19px; max-width: 38rem; font-size: 1.125rem; }
-  section { margin-top: 34px; padding-top: 24px; border-top: 1px solid var(--border-dark); }
-  .reading { display: flex; flex-wrap: wrap; gap: 0 18px; margin-top: 14px; }
+  .intro { display: flex; align-items: center; justify-content: space-between; gap: clamp(16px, 3vw, 32px); }
+  .intro > div { min-width: 0; }
+  .about-avatar { flex: none; width: clamp(72px, 10vw, 120px); height: auto; aspect-ratio: 1; border-radius: 50%; object-fit: cover; border: 1px solid var(--border-dark); }
+  .intro p { margin-top: 12px; max-width: 38rem; font-size: 1.125rem; }
+  section { margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--border-dark); }
+  .reading { display: flex; flex-wrap: wrap; gap: 0 18px; margin-top: 8px; }
   .links { display: flex; flex-wrap: wrap; gap: 0 22px; margin-top: 8px; }
   a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; text-underline-offset: .26em; }
   a:hover, a:focus-visible { color: var(--accent); text-decoration: underline; }
   .reading a { text-decoration: underline; text-decoration-color: var(--muted); }
-  .more { color: var(--slate); margin-top: 5px; }
+  .more { color: var(--slate); }
   @media (max-width: 600px) {
+    .intro { align-items: flex-start; }
     .intro p { font-size: 1rem; }
-    section { margin-top: 26px; padding-top: 18px; }
+    section { margin-top: 20px; padding-top: 16px; }
+  }
+  @media (max-width: 360px) {
+    .about { padding-block: 14px; }
+    h1 { font-size: 1.625rem; }
+    .reading { column-gap: 12px; }
+    section { margin-top: 16px; }
   }
 </style>

@@ -8,7 +8,7 @@ tags: ["毕业论文","WRF","实验记录","研究笔记"]
 cover: "/images/covers/spatial-web.webp"
 coverAlt: "玉米 case31 与晚季误差诊断封面"
 featured: false
-draft: false
+draft: true
 ---
 ## 这组实验留下的核心认识
 

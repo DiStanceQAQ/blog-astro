@@ -3,70 +3,113 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import ArrowIcon from '../components/ArrowIcon.astro';
 import { SITE } from '../config';
 import { withBase } from '../lib/paths';
+import { formatDate, getPublishedPosts, postHref, postThumbnail } from '../lib/posts';
+
+const recent = (await getPublishedPosts()).slice(0, 3);
 ---
 <BaseLayout variant="home">
-  <div class="home-hero relative flex flex-col justify-center bg-white dark:bg-gray-950 text-gray-900 dark:text-gray-50 overflow-hidden">
-    <div class="home-ambient" aria-hidden="true">
-      <span class="home-orbit home-orbit--outer"></span>
-      <span class="home-orbit home-orbit--inner"></span>
-      <span class="home-orbit-dot"></span>
-    </div>
-    <div class="page-shell home-intro relative z-10">
-      <div class="home-intro-inner">
-        <div class="home-intro-copy">
-          <p class="home-greeting home-reveal home-reveal--1">你好，我是</p>
-          <h1 class="home-name home-reveal home-reveal--2">
-            <span class="home-name-gradient bg-clip-text text-transparent pb-2 block w-fit">刘家宁</span>
-          </h1>
-          <h2 class="home-role home-reveal home-reveal--3">一名前端开发工程师。</h2>
-          <div class="home-copy home-reveal home-reveal--4">
-            <p>喜欢 <span class="home-highlight font-bold underline underline-offset-2">可视化技术</span> 的一切。</p>
-            <p>我在这个网站记录我的成长，努力 💪 成为一个更好的程序员。</p>
-          </div>
-          <div class="home-actions home-reveal home-reveal--5 flex flex-col sm:flex-row sm:items-center gap-5">
-            <div class="flex gap-4">
-              <a href={withBase('/blogs')} class="home-primary-cta group relative px-5 py-3 rounded-full bg-gray-900 dark:bg-white text-white dark:text-gray-900 font-bold shadow-lg hover:-translate-y-1 transition-all duration-300">
-                我的博客 <ArrowIcon class="home-cta-arrow" />
-              </a>
-              <a href={withBase('/about')} class="home-secondary-cta px-5 py-3 rounded-full bg-transparent border-2 font-semibold transition-all duration-300">我的简历</a>
-            </div>
-            <div class="home-divider hidden sm:block w-px h-8 mx-2"></div>
-            <div class="flex items-center gap-4">
-              <a href={SITE.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="home-social-link p-2 rounded-lg transition-all duration-200">
+  <section class="home-feature" aria-labelledby="home-title">
+    <img class="mountains" src={withBase('/images/home-mountains.webp')} alt="" fetchpriority="high" />
+    <div class="page-shell feature-inner">
+      <img class="avatar" src={withBase('/images/home-avatar.webp')} alt="" width="160" height="160" />
+      <div class="intro">
+        <h1 id="home-title">{SITE.name}的博客</h1>
+        <p>测绘出身，做过前端，现在是产品经理。</p>
+        <p>写技术、做项目，也记录一点生活和思考。</p>
+        <div class="intro-links">
+          <a href={SITE.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="social-link">
                 <svg class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.648.5.5 5.647.5 12c0 5.084 3.292 9.386 7.867 10.909.575.106.785-.25.785-.556 0-.275-.01-1-.015-1.96-3.2.696-3.876-1.542-3.876-1.542-.523-1.33-1.277-1.684-1.277-1.684-1.045-.714.08-.699.08-.699 1.157.082 1.765 1.188 1.765 1.188 1.027 1.76 2.694 1.252 3.35.958.104-.747.402-1.252.732-1.54-2.553-.29-5.238-1.277-5.238-5.679 0-1.254.447-2.278 1.185-3.082-.119-.29-.514-1.46.113-3.044 0 0 .967-.31 3.168 1.176a11.03 11.03 0 012.88-.387c.977.004 1.962.132 2.88.387 2.2-1.486 3.166-1.176 3.166-1.176.63 1.584.235 2.754.116 3.044.74.804 1.185 1.828 1.185 3.082 0 4.415-2.69 5.384-5.253 5.67.413.358.78 1.064.78 2.146 0 1.548-.014 2.797-.014 3.177 0 .31.208.668.792.555C20.712 21.384 24 17.084 24 12 24 5.647 18.352.5 12 .5z" /></svg>
               </a>
-              <a href={SITE.bilibili} target="_blank" rel="noopener noreferrer" aria-label="Bilibili" class="home-social-link p-2 rounded-lg transition-all duration-200">
+          <a href={SITE.bilibili} target="_blank" rel="noopener noreferrer" aria-label="Bilibili" class="social-link">
                 <svg class="h-6 w-6" viewBox="0 0 96 86" fill="currentColor"><path d="M19.9 9.25a5.14 5.14 0 010-7.54 5.14 5.14 0 017.28 0l11.31 10.91c.32.31.6.65.82 1.02h17.11c.23-.37.5-.71.82-1.02L68.55 1.71a5.14 5.14 0 017.28 0 5.14 5.14 0 010 7.54l-4.56 4.39h3.4A21.33 21.33 0 0196 34.97v29.36a21.33 21.33 0 01-21.33 21.34H21.33A21.33 21.33 0 010 64.33V34.97a21.33 21.33 0 0121.33-21.33h3.13L19.9 9.25zm1.43 14.68a10.67 10.67 0 00-10.66 10.66v30.12a10.67 10.67 0 0010.66 10.66h53.34a10.67 10.67 0 0010.66-10.66V34.59a10.67 10.67 0 00-10.66-10.66H21.33zm5.34 20.76a5.33 5.33 0 0110.66 0v4.77a5.33 5.33 0 01-10.66 0v-4.77zm37.33-5.33a5.33 5.33 0 00-5.33 5.33v4.77a5.33 5.33 0 0010.66 0v-4.77A5.33 5.33 0 0064 39.36z" /></svg>
               </a>
-            </div>
-          </div>
+          <a class="about-link" href={withBase('/about')}>关于我 <ArrowIcon /></a>
         </div>
       </div>
     </div>
-  </div>
+  </section>
+
+  {recent.length > 0 && (
+    <section class="page-shell recent" aria-labelledby="recent-title">
+      <header class="recent-head">
+        <h2 id="recent-title">最新文章</h2>
+        <a href={withBase('/blogs')}>查看全部文章 <ArrowIcon /></a>
+      </header>
+      <div class="recent-grid">
+        {recent.map((post) => {
+          const { title, description, category, date } = post.data;
+          const thumbnail = postThumbnail(post);
+          return (
+            <article class="recent-card">
+              {thumbnail && <img src={withBase(thumbnail)} alt="" loading="lazy" decoding="async" />}
+              <div class="card-body">
+                <div class="card-meta">
+                  <span>{category}</span><time datetime={date.toISOString()}>{formatDate(date)}</time>
+                </div>
+                <h3><a href={postHref(post)}>{title}</a></h3>
+                {description !== title && <p>{description}</p>}
+                <span class="read-more" aria-hidden="true">阅读文章 <ArrowIcon /></span>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </section>
+  )}
 </BaseLayout>
 
 <script>
-  const hero = document.querySelector<HTMLElement>('.home-hero');
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let pointerFrame = 0;
-
-  const updatePointerGlow = (event: PointerEvent) => {
-    if (!hero || reduceMotion.matches || pointerFrame) return;
-
-    pointerFrame = window.requestAnimationFrame(() => {
-      const rect = hero.getBoundingClientRect();
-      const x = ((event.clientX - rect.left) / rect.width) * 100;
-      const y = ((event.clientY - rect.top) / rect.height) * 100;
-      hero.style.setProperty('--pointer-x', `${x.toFixed(2)}%`);
-      hero.style.setProperty('--pointer-y', `${y.toFixed(2)}%`);
-      pointerFrame = 0;
-    });
-  };
-
-  hero?.addEventListener('pointermove', updatePointerGlow, { passive: true });
-  hero?.addEventListener('pointerleave', () => {
-    hero.style.setProperty('--pointer-x', '74%');
-    hero.style.setProperty('--pointer-y', '42%');
-  });
+  for (const img of document.querySelectorAll<HTMLImageElement>('.recent-card img')) {
+    img.addEventListener('error', () => img.remove(), { once: true });
+    if (img.complete && !img.naturalWidth) img.remove();
+  }
 </script>
+
+<style>
+  .home-feature { position: relative; isolation: isolate; overflow: hidden; background: var(--black); }
+  .mountains {
+    position: absolute; z-index: -1; inset: 0 0 0 auto; width: min(78%, 1500px); height: 100%;
+    object-fit: cover; object-position: 65% center;
+    mask-image: linear-gradient(90deg, transparent 5%, #000 52%), linear-gradient(#000 76%, transparent 100%);
+    mask-composite: intersect;
+  }
+  :global(html[data-theme="dark"]) .mountains { opacity: .64; filter: brightness(.76) saturate(.72); }
+  .feature-inner { display: flex; align-items: center; gap: clamp(18px, 3vw, 36px); padding-block: clamp(38px, min(5.5vw, 9vh), 88px); }
+  .avatar { flex: none; width: clamp(112px, 13vw, 156px); height: auto; aspect-ratio: 1; border-radius: 50%; object-fit: cover; }
+  .intro { min-width: 0; }
+  .intro h1 { font: 600 clamp(2.25rem, 4vw, 3.75rem)/1.15 var(--display-font); letter-spacing: -.04em; margin-bottom: 13px; }
+  .intro p { color: var(--cloud); font-size: clamp(.9375rem, 1.3vw, 1.0625rem); line-height: 1.8; }
+  .intro-links { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .social-link { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; }
+  .social-link:hover { background: var(--surface); }
+  .about-link, .recent-head a { display: inline-flex; align-items: center; gap: 7px; min-height: 42px; border-radius: 999px; padding-inline: 14px; font-size: .875rem; }
+  .about-link { margin-inline-start: 7px; background: var(--white); color: var(--black); }
+  .recent { padding-block: 16px 24px; }
+  .recent-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+  h2 { font-size: clamp(1.375rem, 2.2vw, 1.75rem); font-weight: 600; }
+  .recent-head a { border: 1px solid var(--border-dark); }
+  .recent-head a:hover { border-color: var(--slate); }
+  .recent-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .recent-card { position: relative; display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--border-dark); border-radius: 14px; background: var(--black); box-shadow: 0 8px 25px rgb(0 0 0 / .06); }
+  .recent-card:hover, .recent-card:focus-within { border-color: var(--muted); }
+  .recent-card img { width: 100%; aspect-ratio: 2.5; object-fit: cover; border-radius: 13px 13px 0 0; }
+  .card-body { display: flex; flex-direction: column; flex: 1; padding: 12px 16px; }
+  .card-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 12px; align-items: baseline; color: var(--slate); font-size: .8125rem; }
+  .card-meta span { background: var(--surface); border-radius: 999px; padding: 2px 9px; }
+  h3 { margin-top: 7px; font-size: 1.0625rem; font-weight: 600; line-height: 1.5; overflow-wrap: anywhere; }
+  h3 a::after { content: ""; position: absolute; inset: 0; border-radius: 14px; }
+  .card-body p {
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+    margin-top: 5px; margin-bottom: 10px; color: var(--slate); font-size: .875rem; line-height: 1.65; }
+  .read-more { display: flex; align-items: center; gap: 8px; margin-top: auto; padding-top: 7px; border-top: 1px solid var(--border-dark); font-size: .875rem; }
+  @media (max-width: 700px) {
+    .mountains { width: 100%; opacity: .4; mask-image: linear-gradient(90deg, transparent, #000), linear-gradient(#000 65%, transparent); }
+    :global(html[data-theme="dark"]) .mountains { opacity: .38; }
+    .feature-inner { padding-block: 36px; align-items: start; }
+    .avatar { width: 74px; margin-top: 6px; }
+    .recent-grid { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 360px) {
+    .feature-inner { flex-direction: column; }
+  }
+</style>

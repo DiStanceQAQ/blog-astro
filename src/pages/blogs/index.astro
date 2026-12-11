@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { formatDate, getPublishedPosts, postHref } from '../../lib/posts';
+import { formatDate, getPublishedPosts, postHref, postThumbnail } from '../../lib/posts';
 import { withBase } from '../../lib/paths';
 
 const posts = await getPublishedPosts();
@@ -14,10 +14,7 @@ const posts = await getPublishedPosts();
     <div class="post-list" data-post-list>
       {posts.map((post) => {
         const { title, description, date, category, tags } = post.data;
-        // Use the rendered body so Markdown examples and generated covers do not become thumbnails.
-        const body = post.rendered?.html.replace(/<!--[\s\S]*?-->/g, '') ?? '';
-        const source = body.match(/<img\b[^>]*?\ssrc\s*=\s*(?:"([^"]+)"|'([^']+)')/i);
-        const thumbnail = (source?.[1] ?? source?.[2])?.replaceAll('&amp;', '&');
+        const thumbnail = postThumbnail(post);
         return (
           <article class="post-card" data-post-row
             data-search={`${title} ${description} ${category} ${tags.join(' ')}`.toLowerCase()}>
@@ -70,6 +67,8 @@ const posts = await getPublishedPosts();
     min-height: 44px; border: 1px solid var(--border-dark); border-radius: 8px;
     background: var(--surface); color: var(--white); padding: 8px 12px; font-size: .9rem;
   }
+  .archive-search:focus { border-color: var(--slate); }
+  .archive-search:focus-visible { outline: 1px solid var(--slate); outline-offset: -1px; }
   .archive-total { margin: 15px 0; color: var(--slate); font-size: .875rem; }
   .post-list { display: grid; gap: 14px; }
   .post-card {

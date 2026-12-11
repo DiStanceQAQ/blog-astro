@@ -1,0 +1,10 @@
+---
+import type { MarkdownHeading } from 'astro';
+interface Props { headings: MarkdownHeading[] }
+const { headings } = Astro.props;
+---
+<ol class="article-toc-list">
+  {headings.map(({ slug, text, depth }) => (
+    <li class:list={{ subsection: depth === 3 }}><a href={`#${encodeURIComponent(slug)}`}>{text}</a></li>
+  ))}
+</ol>

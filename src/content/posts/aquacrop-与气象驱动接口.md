@@ -8,7 +8,7 @@ tags: ["毕业论文","AquaCrop","数据接口","研究笔记"]
 cover: "/images/covers/spatial-web.webp"
 coverAlt: "AquaCrop 与气象驱动接口封面"
 featured: false
-draft: false
+draft: true
 ---
 ## 在论文链条中的位置
 

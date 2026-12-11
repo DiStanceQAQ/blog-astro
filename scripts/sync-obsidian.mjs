@@ -318,7 +318,7 @@ function buildFrontmatter({ title, description, date, updated, category, tags, c
     `cover: ${JSON.stringify(cover)}`,
     `coverAlt: ${JSON.stringify(coverAlt)}`,
     `featured: ${featured ? 'true' : 'false'}`,
-    'draft: false',
+    `draft: ${category === '毕业论文'}`,
     '---',
     '',
   ].join('\n');
